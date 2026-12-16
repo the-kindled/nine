@@ -1,0 +1,44 @@
+{
+  "problems": [
+    {
+      "file": "file://$PROJECT_DIR$/index.html",
+      "line": 233,
+      "offset": 53,
+      "length": 10,
+      "module": "public",
+      "problem_class": {
+        "name": "JQuery selector can be optimized",
+        "id": "JSJQueryEfficiency",
+        "severity": "WARNING",
+        "attribute_key": "WARNING_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/index.html"
+      },
+      "highlighted_element": "$(\u0027clock\u0027)",
+      "language": "ECMAScript 6",
+      "description": "Duplicated jQuery selector"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/index.html",
+      "line": 233,
+      "offset": 116,
+      "length": 10,
+      "module": "public",
+      "problem_class": {
+        "name": "JQuery selector can be optimized",
+        "id": "JSJQueryEfficiency",
+        "severity": "WARNING",
+        "attribute_key": "WARNING_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/index.html"
+      },
+      "highlighted_element": "$(\u0027clock\u0027)",
+      "language": "ECMAScript 6",
+      "description": "Duplicated jQuery selector"
+    }
+  ]
+}

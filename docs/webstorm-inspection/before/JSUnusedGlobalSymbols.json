@@ -1,0 +1,284 @@
+{
+  "problems": [
+    {
+      "file": "file://$PROJECT_DIR$/tools/booth.js",
+      "line": 12,
+      "offset": 45,
+      "length": 13,
+      "module": "public",
+      "problem_class": {
+        "name": "Unused global symbol",
+        "id": "JSUnusedGlobalSymbols",
+        "severity": "WARNING",
+        "attribute_key": "WARNING_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/tools/booth.js"
+      },
+      "highlighted_element": "createElement",
+      "language": "JavaScript",
+      "description": "Unused property createElement"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/tools/booth.js",
+      "line": 12,
+      "offset": 146,
+      "length": 21,
+      "module": "public",
+      "problem_class": {
+        "name": "Unused global symbol",
+        "id": "JSUnusedGlobalSymbols",
+        "severity": "WARNING",
+        "attribute_key": "WARNING_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/tools/booth.js"
+      },
+      "highlighted_element": "requestAnimationFrame",
+      "language": "JavaScript",
+      "description": "Unused function requestAnimationFrame"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/tools/booth.js",
+      "line": 12,
+      "offset": 189,
+      "length": 3,
+      "module": "public",
+      "problem_class": {
+        "name": "Unused global symbol",
+        "id": "JSUnusedGlobalSymbols",
+        "severity": "WARNING",
+        "attribute_key": "WARNING_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/tools/booth.js"
+      },
+      "highlighted_element": "now",
+      "language": "JavaScript",
+      "description": "Unused property now"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/tools/booth.js",
+      "line": 12,
+      "offset": 221,
+      "length": 7,
+      "module": "public",
+      "problem_class": {
+        "name": "Unused global symbol",
+        "id": "JSUnusedGlobalSymbols",
+        "severity": "WARNING",
+        "attribute_key": "WARNING_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/tools/booth.js"
+      },
+      "highlighted_element": "getItem",
+      "language": "JavaScript",
+      "description": "Unused property getItem"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/tools/booth.js",
+      "line": 12,
+      "offset": 253,
+      "length": 7,
+      "module": "public",
+      "problem_class": {
+        "name": "Unused global symbol",
+        "id": "JSUnusedGlobalSymbols",
+        "severity": "WARNING",
+        "attribute_key": "WARNING_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/tools/booth.js"
+      },
+      "highlighted_element": "setItem",
+      "language": "JavaScript",
+      "description": "Unused property setItem"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/tools/booth.js",
+      "line": 12,
+      "offset": 293,
+      "length": 10,
+      "module": "public",
+      "problem_class": {
+        "name": "Unused global symbol",
+        "id": "JSUnusedGlobalSymbols",
+        "severity": "WARNING",
+        "attribute_key": "WARNING_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/tools/booth.js"
+      },
+      "highlighted_element": "setTimeout",
+      "language": "JavaScript",
+      "description": "Unused function setTimeout"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/tools/booth.js",
+      "line": 12,
+      "offset": 310,
+      "length": 12,
+      "module": "public",
+      "problem_class": {
+        "name": "Unused global symbol",
+        "id": "JSUnusedGlobalSymbols",
+        "severity": "WARNING",
+        "attribute_key": "WARNING_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/tools/booth.js"
+      },
+      "highlighted_element": "AudioContext",
+      "language": "JavaScript",
+      "description": "Unused property AudioContext"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/tools/sim.js",
+      "line": 22,
+      "offset": 36,
+      "length": 13,
+      "module": "public",
+      "problem_class": {
+        "name": "Unused global symbol",
+        "id": "JSUnusedGlobalSymbols",
+        "severity": "WARNING",
+        "attribute_key": "WARNING_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/tools/sim.js"
+      },
+      "highlighted_element": "createElement",
+      "language": "JavaScript",
+      "description": "Unused property createElement"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/tools/sim.js",
+      "line": 23,
+      "offset": 60,
+      "length": 21,
+      "module": "public",
+      "problem_class": {
+        "name": "Unused global symbol",
+        "id": "JSUnusedGlobalSymbols",
+        "severity": "WARNING",
+        "attribute_key": "WARNING_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/tools/sim.js"
+      },
+      "highlighted_element": "requestAnimationFrame",
+      "language": "JavaScript",
+      "description": "Unused function requestAnimationFrame"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/tools/sim.js",
+      "line": 24,
+      "offset": 19,
+      "length": 3,
+      "module": "public",
+      "problem_class": {
+        "name": "Unused global symbol",
+        "id": "JSUnusedGlobalSymbols",
+        "severity": "WARNING",
+        "attribute_key": "WARNING_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/tools/sim.js"
+      },
+      "highlighted_element": "now",
+      "language": "JavaScript",
+      "description": "Unused property now"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/tools/sim.js",
+      "line": 24,
+      "offset": 51,
+      "length": 7,
+      "module": "public",
+      "problem_class": {
+        "name": "Unused global symbol",
+        "id": "JSUnusedGlobalSymbols",
+        "severity": "WARNING",
+        "attribute_key": "WARNING_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/tools/sim.js"
+      },
+      "highlighted_element": "getItem",
+      "language": "JavaScript",
+      "description": "Unused property getItem"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/tools/sim.js",
+      "line": 24,
+      "offset": 83,
+      "length": 7,
+      "module": "public",
+      "problem_class": {
+        "name": "Unused global symbol",
+        "id": "JSUnusedGlobalSymbols",
+        "severity": "WARNING",
+        "attribute_key": "WARNING_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/tools/sim.js"
+      },
+      "highlighted_element": "setItem",
+      "language": "JavaScript",
+      "description": "Unused property setItem"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/tools/sim.js",
+      "line": 25,
+      "offset": 4,
+      "length": 10,
+      "module": "public",
+      "problem_class": {
+        "name": "Unused global symbol",
+        "id": "JSUnusedGlobalSymbols",
+        "severity": "WARNING",
+        "attribute_key": "WARNING_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/tools/sim.js"
+      },
+      "highlighted_element": "setTimeout",
+      "language": "JavaScript",
+      "description": "Unused function setTimeout"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/tools/sim.js",
+      "line": 26,
+      "offset": 4,
+      "length": 12,
+      "module": "public",
+      "problem_class": {
+        "name": "Unused global symbol",
+        "id": "JSUnusedGlobalSymbols",
+        "severity": "WARNING",
+        "attribute_key": "WARNING_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/tools/sim.js"
+      },
+      "highlighted_element": "AudioContext",
+      "language": "JavaScript",
+      "description": "Unused property AudioContext"
+    }
+  ]
+}

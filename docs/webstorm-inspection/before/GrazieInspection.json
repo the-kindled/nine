@@ -1,0 +1,64 @@
+{
+  "problems": [
+    {
+      "file": "file://$PROJECT_DIR$/index.html",
+      "line": 66,
+      "offset": 93,
+      "length": 9,
+      "module": "public",
+      "problem_class": {
+        "name": "Grammar",
+        "id": "GrazieInspection",
+        "severity": "GRAMMAR_ERROR",
+        "attribute_key": "GRAMMAR_ERROR"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/index.html"
+      },
+      "highlighted_element": "prototype",
+      "language": "HTML",
+      "description": "If a new sentence starts here, add a space and start with an uppercase letter."
+    },
+    {
+      "file": "file://$PROJECT_DIR$/index.html",
+      "line": 108,
+      "offset": 55,
+      "length": 3,
+      "module": "public",
+      "problem_class": {
+        "name": "Grammar",
+        "id": "GrazieInspection",
+        "severity": "GRAMMAR_ERROR",
+        "attribute_key": "GRAMMAR_ERROR"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/index.html"
+      },
+      "highlighted_element": "s,t",
+      "language": "JavaScript",
+      "description": "Did you mean \u0027smt\u0027?"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/index.html",
+      "line": 189,
+      "offset": 21,
+      "length": 10,
+      "module": "public",
+      "problem_class": {
+        "name": "Grammar",
+        "id": "GrazieInspection",
+        "severity": "GRAMMAR_ERROR",
+        "attribute_key": "GRAMMAR_ERROR"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/index.html"
+      },
+      "highlighted_element": "short cuts",
+      "language": "JavaScript",
+      "description": "Did you mean \u0027shortcuts\u0027?"
+    }
+  ]
+}

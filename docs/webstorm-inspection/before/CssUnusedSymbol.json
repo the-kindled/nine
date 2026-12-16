@@ -1,0 +1,214 @@
+{
+  "problems": [
+    {
+      "file": "file://$PROJECT_DIR$/index.html",
+      "line": 17,
+      "offset": 0,
+      "length": 4,
+      "module": "public",
+      "problem_class": {
+        "name": "Unused selector",
+        "id": "CssUnusedSymbol",
+        "severity": "WARNING",
+        "attribute_key": "NOT_USED_ELEMENT_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/index.html"
+      },
+      "hints": [],
+      "highlighted_element": ".pip",
+      "language": "CSS",
+      "description": "Selector pip is never used"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/index.html",
+      "line": 18,
+      "offset": 0,
+      "length": 4,
+      "module": "public",
+      "problem_class": {
+        "name": "Unused selector",
+        "id": "CssUnusedSymbol",
+        "severity": "WARNING",
+        "attribute_key": "NOT_USED_ELEMENT_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/index.html"
+      },
+      "hints": [],
+      "highlighted_element": ".pip",
+      "language": "CSS",
+      "description": "Selector pip is never used"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/index.html",
+      "line": 18,
+      "offset": 4,
+      "length": 5,
+      "module": "public",
+      "problem_class": {
+        "name": "Unused selector",
+        "id": "CssUnusedSymbol",
+        "severity": "WARNING",
+        "attribute_key": "NOT_USED_ELEMENT_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/index.html"
+      },
+      "hints": [],
+      "highlighted_element": ".done",
+      "language": "CSS",
+      "description": "Selector done is never used"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/index.html",
+      "line": 18,
+      "offset": 31,
+      "length": 4,
+      "module": "public",
+      "problem_class": {
+        "name": "Unused selector",
+        "id": "CssUnusedSymbol",
+        "severity": "WARNING",
+        "attribute_key": "NOT_USED_ELEMENT_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/index.html"
+      },
+      "hints": [],
+      "highlighted_element": ".pip",
+      "language": "CSS",
+      "description": "Selector pip is never used"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/index.html",
+      "line": 18,
+      "offset": 35,
+      "length": 4,
+      "module": "public",
+      "problem_class": {
+        "name": "Unused selector",
+        "id": "CssUnusedSymbol",
+        "severity": "WARNING",
+        "attribute_key": "NOT_USED_ELEMENT_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/index.html"
+      },
+      "hints": [],
+      "highlighted_element": ".now",
+      "language": "CSS",
+      "description": "Selector now is never used"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/index.html",
+      "line": 18,
+      "offset": 62,
+      "length": 4,
+      "module": "public",
+      "problem_class": {
+        "name": "Unused selector",
+        "id": "CssUnusedSymbol",
+        "severity": "WARNING",
+        "attribute_key": "NOT_USED_ELEMENT_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/index.html"
+      },
+      "hints": [],
+      "highlighted_element": ".pip",
+      "language": "CSS",
+      "description": "Selector pip is never used"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/index.html",
+      "line": 18,
+      "offset": 66,
+      "length": 5,
+      "module": "public",
+      "problem_class": {
+        "name": "Unused selector",
+        "id": "CssUnusedSymbol",
+        "severity": "WARNING",
+        "attribute_key": "NOT_USED_ELEMENT_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/index.html"
+      },
+      "hints": [],
+      "highlighted_element": ".miss",
+      "language": "CSS",
+      "description": "Selector miss is never used"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/index.html",
+      "line": 26,
+      "offset": 5,
+      "length": 3,
+      "module": "public",
+      "problem_class": {
+        "name": "Unused selector",
+        "id": "CssUnusedSymbol",
+        "severity": "WARNING",
+        "attribute_key": "NOT_USED_ELEMENT_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/index.html"
+      },
+      "hints": [],
+      "highlighted_element": ".go",
+      "language": "CSS",
+      "description": "Selector go is never used"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/index.html",
+      "line": 27,
+      "offset": 5,
+      "length": 3,
+      "module": "public",
+      "problem_class": {
+        "name": "Unused selector",
+        "id": "CssUnusedSymbol",
+        "severity": "WARNING",
+        "attribute_key": "NOT_USED_ELEMENT_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/index.html"
+      },
+      "hints": [],
+      "highlighted_element": ".go",
+      "language": "CSS",
+      "description": "Selector go is never used"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/index.html",
+      "line": 31,
+      "offset": 10,
+      "length": 3,
+      "module": "public",
+      "problem_class": {
+        "name": "Unused selector",
+        "id": "CssUnusedSymbol",
+        "severity": "WARNING",
+        "attribute_key": "NOT_USED_ELEMENT_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/index.html"
+      },
+      "hints": [],
+      "highlighted_element": ".me",
+      "language": "CSS",
+      "description": "Selector me is never used"
+    }
+  ]
+}

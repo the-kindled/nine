@@ -1,0 +1,264 @@
+{
+  "problems": [
+    {
+      "file": "file://$PROJECT_DIR$/tools/booth.js",
+      "line": 5,
+      "offset": 11,
+      "length": 7,
+      "module": "public",
+      "problem_class": {
+        "name": "Unresolved reference",
+        "id": "JSUnresolvedReference",
+        "severity": "WEAK WARNING",
+        "attribute_key": "INFO_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/tools/booth.js"
+      },
+      "highlighted_element": "require",
+      "language": "JavaScript",
+      "description": "\u003chtml\u003eUnresolved function or method \u003ccode\u003e\u003cspan style\u003d\"\"\u003erequire()\u003c/span\u003e\u003c/code\u003e\u003c/html\u003e"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/tools/booth.js",
+      "line": 5,
+      "offset": 33,
+      "length": 7,
+      "module": "public",
+      "problem_class": {
+        "name": "Unresolved reference",
+        "id": "JSUnresolvedReference",
+        "severity": "WEAK WARNING",
+        "attribute_key": "INFO_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/tools/booth.js"
+      },
+      "highlighted_element": "require",
+      "language": "JavaScript",
+      "description": "\u003chtml\u003eUnresolved function or method \u003ccode\u003e\u003cspan style\u003d\"\"\u003erequire()\u003c/span\u003e\u003c/code\u003e\u003c/html\u003e"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/tools/booth.js",
+      "line": 5,
+      "offset": 55,
+      "length": 7,
+      "module": "public",
+      "problem_class": {
+        "name": "Unresolved reference",
+        "id": "JSUnresolvedReference",
+        "severity": "WEAK WARNING",
+        "attribute_key": "INFO_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/tools/booth.js"
+      },
+      "highlighted_element": "require",
+      "language": "JavaScript",
+      "description": "\u003chtml\u003eUnresolved function or method \u003ccode\u003e\u003cspan style\u003d\"\"\u003erequire()\u003c/span\u003e\u003c/code\u003e\u003c/html\u003e"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/tools/booth.js",
+      "line": 6,
+      "offset": 39,
+      "length": 9,
+      "module": "public",
+      "problem_class": {
+        "name": "Unresolved reference",
+        "id": "JSUnresolvedReference",
+        "severity": "WEAK WARNING",
+        "attribute_key": "INFO_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/tools/booth.js"
+      },
+      "highlighted_element": "__dirname",
+      "language": "JavaScript",
+      "description": "Unresolved variable or type __dirname"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/tools/booth.js",
+      "line": 15,
+      "offset": 11,
+      "length": 7,
+      "module": "public",
+      "problem_class": {
+        "name": "Unresolved reference",
+        "id": "JSUnresolvedReference",
+        "severity": "WEAK WARNING",
+        "attribute_key": "INFO_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/tools/booth.js"
+      },
+      "highlighted_element": "process",
+      "language": "JavaScript",
+      "description": "Unresolved variable or type process"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/tools/booth.js",
+      "line": 27,
+      "offset": 17,
+      "length": 2,
+      "module": "public",
+      "problem_class": {
+        "name": "Unresolved reference",
+        "id": "JSUnresolvedReference",
+        "severity": "WEAK WARNING",
+        "attribute_key": "INFO_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/tools/booth.js"
+      },
+      "highlighted_element": "nm",
+      "language": "JavaScript",
+      "description": "Unresolved variable nm"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/tools/booth.js",
+      "line": 34,
+      "offset": 31,
+      "length": 10,
+      "module": "public",
+      "problem_class": {
+        "name": "Unresolved reference",
+        "id": "JSUnresolvedReference",
+        "severity": "WEAK WARNING",
+        "attribute_key": "INFO_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/tools/booth.js"
+      },
+      "highlighted_element": "nine_board",
+      "language": "JavaScript",
+      "description": "Unresolved variable nine_board"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/tools/sim.js",
+      "line": 6,
+      "offset": 11,
+      "length": 7,
+      "module": "public",
+      "problem_class": {
+        "name": "Unresolved reference",
+        "id": "JSUnresolvedReference",
+        "severity": "WEAK WARNING",
+        "attribute_key": "INFO_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/tools/sim.js"
+      },
+      "highlighted_element": "require",
+      "language": "JavaScript",
+      "description": "\u003chtml\u003eUnresolved function or method \u003ccode\u003e\u003cspan style\u003d\"\"\u003erequire()\u003c/span\u003e\u003c/code\u003e\u003c/html\u003e"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/tools/sim.js",
+      "line": 6,
+      "offset": 33,
+      "length": 7,
+      "module": "public",
+      "problem_class": {
+        "name": "Unresolved reference",
+        "id": "JSUnresolvedReference",
+        "severity": "WEAK WARNING",
+        "attribute_key": "INFO_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/tools/sim.js"
+      },
+      "highlighted_element": "require",
+      "language": "JavaScript",
+      "description": "\u003chtml\u003eUnresolved function or method \u003ccode\u003e\u003cspan style\u003d\"\"\u003erequire()\u003c/span\u003e\u003c/code\u003e\u003c/html\u003e"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/tools/sim.js",
+      "line": 6,
+      "offset": 55,
+      "length": 7,
+      "module": "public",
+      "problem_class": {
+        "name": "Unresolved reference",
+        "id": "JSUnresolvedReference",
+        "severity": "WEAK WARNING",
+        "attribute_key": "INFO_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/tools/sim.js"
+      },
+      "highlighted_element": "require",
+      "language": "JavaScript",
+      "description": "\u003chtml\u003eUnresolved function or method \u003ccode\u003e\u003cspan style\u003d\"\"\u003erequire()\u003c/span\u003e\u003c/code\u003e\u003c/html\u003e"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/tools/sim.js",
+      "line": 7,
+      "offset": 39,
+      "length": 9,
+      "module": "public",
+      "problem_class": {
+        "name": "Unresolved reference",
+        "id": "JSUnresolvedReference",
+        "severity": "WEAK WARNING",
+        "attribute_key": "INFO_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/tools/sim.js"
+      },
+      "highlighted_element": "__dirname",
+      "language": "JavaScript",
+      "description": "Unresolved variable or type __dirname"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/tools/sim.js",
+      "line": 100,
+      "offset": 11,
+      "length": 7,
+      "module": "public",
+      "problem_class": {
+        "name": "Unresolved reference",
+        "id": "JSUnresolvedReference",
+        "severity": "WEAK WARNING",
+        "attribute_key": "INFO_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/tools/sim.js"
+      },
+      "highlighted_element": "process",
+      "language": "JavaScript",
+      "description": "Unresolved variable or type process"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/index.html",
+      "line": 81,
+      "offset": 105,
+      "length": 18,
+      "module": "public",
+      "problem_class": {
+        "name": "Unresolved reference",
+        "id": "JSUnresolvedReference",
+        "severity": "WEAK WARNING",
+        "attribute_key": "INFO_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/index.html"
+      },
+      "highlighted_element": "webkitAudioContext",
+      "language": "JavaScript",
+      "description": "Unresolved variable webkitAudioContext"
+    }
+  ]
+}

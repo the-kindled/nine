@@ -1,0 +1,44 @@
+{
+  "problems": [
+    {
+      "file": "file://$PROJECT_DIR$/tools/booth.js",
+      "line": 8,
+      "offset": 0,
+      "length": 234,
+      "module": "public",
+      "problem_class": {
+        "name": "Duplicated code fragment",
+        "id": "DuplicatedCode",
+        "severity": "WEAK WARNING",
+        "attribute_key": "INFO_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/tools/booth.js"
+      },
+      "highlighted_element": "function deep() { const f \u003d function () { return deep(); }; return new Proxy(f, { get: (t, k) \u003d\u003e (k ...",
+      "language": "ECMAScript 6",
+      "description": "Duplicate code: lines 8-8"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/tools/sim.js",
+      "line": 12,
+      "offset": 0,
+      "length": 234,
+      "module": "public",
+      "problem_class": {
+        "name": "Duplicated code fragment",
+        "id": "DuplicatedCode",
+        "severity": "WEAK WARNING",
+        "attribute_key": "INFO_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/tools/sim.js"
+      },
+      "highlighted_element": "function deep() { const f \u003d function () { return deep(); }; return new Proxy(f, { get: (t, k) \u003d\u003e (k ...",
+      "language": "ECMAScript 6",
+      "description": "Duplicate code: lines 12-12"
+    }
+  ]
+}

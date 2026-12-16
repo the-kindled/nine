@@ -63,13 +63,13 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
     <div><div class="lab">SCORE</div><div id="sTot">0</div></div>
     <div><div class="lab">TOP NINE</div><div id="sBoard"></div></div>
   </div>
-  <div id="foot"><span id="hint">One finger. Nine seconds. Nine rounds.</span><span id="ver">prototype 0.2</span></div>
+  <div id="foot"><span id="hint">One finger. Nine seconds. Nine rounds.</span><span id="ver">v0.3</span></div>
 </div>
 <script>
 'use strict';
-/* NINE prototype 0.2
+/* NINE 0.3
    Nine rounds, nine seconds each, one input (press / release / position).
-   This file is the feel prototype: frame, clock, scoring, sound, board and the rounds built so far. */
+   One file: frame, clock, scoring, sound, board and the nine rounds. */
 const $=id=>document.getElementById(id);
 const cv=$('cv'),cx=cv.getContext('2d');
 let W=0,H=0,DPR=1;
@@ -100,7 +100,7 @@ addEventListener('keyup',e=>{if(e.code==='Space'){P.down=false;P.released=true}}
 /* ---------- juice ---------- */
 let shake=0;const parts=[];
 function burst(x,y,c,n=14){for(let i=0;i<n;i++){const a=Math.random()*6.283,s=60+Math.random()*260;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:.5+Math.random()*.3,t:0,c})}}
-function flash(){const f=$('flash');f.style.transition='none';f.style.opacity=.22;requestAnimationFrame(()=>{f.style.transition='opacity .25s';f.style.opacity=0})}
+function flash(){const f=$('flash');f.style.transition='none';f.style.opacity='.22';requestAnimationFrame(()=>{f.style.transition='opacity .25s';f.style.opacity='0'})}
 function drawParts(dt){for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.t+=dt;if(p.t>p.l){parts.splice(i,1);continue}p.vy+=500*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;cx.globalAlpha=1-p.t/p.l;cx.fillStyle=p.c;cx.fillRect(p.x-2,p.y-2,4,4)}cx.globalAlpha=1}
 const C={c9:'#00aeef',ink:'#eef3f7',dim:'#7d8894',hot:'#ff5a3c',ok:'#7CFFB2',line:'#1b2330'};
 
@@ -122,7 +122,7 @@ const ROUNDS=[
   draw(s){const x=W*.5,top=H*.1,h=H*.8,bw=Math.min(90,W*.18);cx.fillStyle='#0d131c';cx.fillRect(x-bw/2,top,bw,h);
     const gy=top+h*(1-s.c),gh=h*s.w;cx.fillStyle=C.c9;cx.globalAlpha=.28;cx.fillRect(x-bw/2-14,gy-gh/2,bw+28,gh);cx.globalAlpha=1;cx.fillStyle=C.ok;cx.fillRect(x-bw/2-14,gy-1,bw+28,2);
     cx.fillStyle=C.ink;cx.fillRect(x-bw/2,top+h*(1-s.v),bw,h*s.v);
-    cx.fillStyle=C.dim;cx.font='700 14px system-ui';cx.textAlign='center';cx.fillText(s.msg,x,top-10+0)} },
+    cx.fillStyle=C.dim;cx.font='700 14px system-ui';cx.textAlign='center';cx.fillText(s.msg,x,top-10)} },
 { name:'COUNT', how:'How many lit up? Tap the number.',
   init(s){s.q=0;s.combo=0;s.ask=()=>{s.k=3+Math.floor(Math.random()*6)+(s.q>2?1:0);s.k=Math.min(9,s.k);s.dots=[];const gap=Math.min(W,H)*.075;for(let i=0,tries=0;i<s.k&&tries<500;tries++){const d={x:.1+Math.random()*.8,y:.08+Math.random()*.5};if(s.dots.every(o=>Math.hypot((o.x-d.x)*W,(o.y-d.y)*H)>gap)){s.dots.push(d);i++}}s.k=s.dots.length;s.show=Math.max(.35,.8-s.q*.09);s.at=s.t};s.ask()},
   step(s){ const showing=s.t-s.at<s.show; if(P.pressed&&!showing&&P.y>.72){const i=Math.min(8,Math.max(0,Math.floor(P.x*9)));const pick=i+1;
@@ -186,7 +186,7 @@ const ROUNDS=[
     const cw=W*.88/3,y=H*.36,h=H*.48;for(let i=0;i<3;i++){const x=W*.06+i*cw;cx.fillStyle=s.sel===i?C.c9:'#0d131c';cx.fillRect(x+6,y,cw-12,h);cx.strokeStyle=C.line;cx.lineWidth=2;cx.strokeRect(x+6,y,cw-12,h);
       cx.fillStyle=s.sel===i?'#07090d':C.ink;cx.font='900 '+Math.round(Math.min(cw*.55,h*.5))+'px system-ui';cx.fillText(String(s.cards[i]),x+cw/2,y+h/2)}cx.textBaseline='alphabetic'} },
 { name:'CLUTCH', how:'Everything again. Fast.',
-  /* the last round: short cuts of six earlier rounds back to back, 9 seconds in all */
+  /* the last round: short versions of six earlier rounds back to back, 9 seconds in all */
   med:[['FLICK',1.1],['HOLD',1.7],['PEEK',1.5],['TRACK',1.2],['SPRAY',1.3],['ECO',2.2]],
   init(s){s.k=-1;s.next=0;s.base=0;s.sub=null},
   step(s,dt){ const med=this.med;
@@ -194,7 +194,7 @@ const ROUNDS=[
     if(!s.sub)return;s.sub.t+=dt;s.cur.step(s.sub,dt);s.pts=Math.min(1000,Math.round(s.base+s.sub.pts*1.25)) },
   draw(s){if(!s.sub)return;s.cur.draw(s.sub);const a=Math.max(0,1-s.sub.t*2.2);if(a>0){cx.globalAlpha=a;cx.fillStyle=C.c9;cx.font='900 '+Math.round(Math.min(W,H)*.14)+'px system-ui';cx.textAlign='center';cx.fillText(s.cur.name,W/2,H*.55);cx.globalAlpha=1}} },
 ];
-const TOTAL=ROUNDS.length;   // the full game has nine; the prototype runs the rounds that exist so far
+const TOTAL=ROUNDS.length;   // nine rounds
 const SECS=9;
 
 /* ---------- flow ---------- */
@@ -230,7 +230,7 @@ function board(){mode='board';side();const b=load();let h='<p style="letter-spac
 function frame(now){const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
   cx.clearRect(0,0,W,H);cx.save();if(shake>0){cx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake=Math.max(0,shake-dt*40)}
   if(mode==='intro'){S.t+=dt;if(S.t>=0)start()}
-  else if(mode==='play'){S.t+=dt;const left=SECS-S.t;$('clock').style.transform='scaleX('+Math.max(0,left/SECS)+')';$('clock').style.background=left<3?C.hot:C.c9;
+  else if(mode==='play'){S.t+=dt;const left=SECS-S.t;const ck=$('clock');ck.style.transform='scaleX('+Math.max(0,left/SECS)+')';ck.style.background=left<3?C.hot:C.c9;
     const sec=Math.ceil(left);if(sec<S.lastTick&&sec<=5&&sec>0){S.lastTick=sec;tick(sec)}
     const r=ROUNDS[ri];r.step(S,dt);r.draw(S);
     cx.fillStyle=C.dim;cx.font='800 13px system-ui';cx.textAlign='left';cx.fillText(r.name,14,26);if(r.how&&W>=560){const nw=cx.measureText(r.name).width;cx.globalAlpha=.6;cx.font='600 12px system-ui';cx.fillText(r.how,24+nw,26);cx.globalAlpha=1}cx.textAlign='right';cx.fillStyle=C.ink;cx.font='900 20px system-ui';cx.fillText('+'+Math.round(S.pts),W-14,30);

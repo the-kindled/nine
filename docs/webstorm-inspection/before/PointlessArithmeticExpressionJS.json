@@ -1,0 +1,24 @@
+{
+  "problems": [
+    {
+      "file": "file://$PROJECT_DIR$/index.html",
+      "line": 125,
+      "offset": 94,
+      "length": 8,
+      "module": "public",
+      "problem_class": {
+        "name": "Pointless arithmetic expression",
+        "id": "PointlessArithmeticExpressionJS",
+        "severity": "WARNING",
+        "attribute_key": "WARNING_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/index.html"
+      },
+      "highlighted_element": "top-10+0",
+      "language": "ECMAScript 6",
+      "description": "top-10+0 can be replaced with top-10"
+    }
+  ]
+}
