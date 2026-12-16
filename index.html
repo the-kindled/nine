@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>NINE</title>
+<style>
+:root{--bg:#07090d;--ink:#eef3f7;--dim:#7d8894;--c9:#00aeef;--hot:#ff5a3c;--ok:#7CFFB2;--line:#1b2330}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#app{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr auto}
+#top{display:flex;align-items:baseline;justify-content:space-between;padding:14px 18px 8px}
+#logo{font-weight:900;letter-spacing:.32em;font-size:15px}
+#logo b{color:var(--c9)}
+#score{font-variant-numeric:tabular-nums;font-weight:800;font-size:22px}
+#pips{display:flex;gap:6px;padding:0 18px 10px}
+.pip{flex:1;height:5px;border-radius:3px;background:var(--line);transition:background .2s}
+.pip.done{background:var(--c9)}.pip.now{background:var(--ink)}.pip.miss{background:#39424f}
+#stage{position:relative;margin:0 12px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#101826 0%,#07090d 70%)}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#clock{position:absolute;left:0;top:0;height:4px;background:var(--c9);width:100%;transform-origin:left center}
+#big{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;pointer-events:none}
+#big h1{margin:0;font-size:clamp(44px,13vw,128px);line-height:.95;font-weight:900;letter-spacing:-.02em}
+#big h1 em{font-style:normal;color:var(--c9)}
+#big p{margin:14px 0 0;color:var(--dim);font-size:clamp(14px,2.6vw,20px);max-width:34em}
+#big .go{margin-top:26px;pointer-events:auto;border:0;border-radius:999px;background:var(--ink);color:#07090d;font-weight:900;font-size:18px;padding:16px 34px;letter-spacing:.08em;cursor:pointer}
+#big .go:active{transform:scale(.97)}
+#big input{pointer-events:auto;margin-top:18px;background:#0d131c;border:1px solid var(--line);border-radius:10px;color:var(--ink);font:inherit;font-size:18px;padding:12px 14px;text-align:center;width:min(280px,80%);user-select:text;-webkit-user-select:text;text-transform:uppercase;letter-spacing:.12em}
+#board{pointer-events:auto;margin-top:18px;width:min(420px,92%);text-align:left;font-variant-numeric:tabular-nums}
+#board div{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid var(--line);font-size:16px}
+#board div.me{color:var(--c9);font-weight:800}
+#foot{padding:10px 18px 14px;color:var(--dim);font-size:12px;display:flex;justify-content:space-between}
+#flash{position:absolute;inset:0;background:var(--ink);opacity:0;pointer-events:none}
+/* booth screen: on a wide display the people in line get their own column */
+#side{display:none}
+@media (min-width:1100px) and (min-aspect-ratio:4/3){
+  #app{grid-template-columns:minmax(0,1fr) clamp(300px,28vw,460px);grid-template-rows:auto 1fr auto}
+  #app>div:first-child{grid-column:1}#stage{grid-column:1}#foot{grid-column:1}
+  #side{display:flex;flex-direction:column;grid-column:2;grid-row:1/4;padding:22px 24px 18px 8px;gap:18px;font-variant-numeric:tabular-nums}
+  #side .lab{letter-spacing:.3em;color:var(--c9);font-weight:800;font-size:13px}
+  #side #sNow{font-size:clamp(40px,4.4vw,72px);font-weight:900;line-height:1;margin-top:6px}
+  #side #sHow{color:var(--dim);font-size:18px;margin-top:8px;min-height:2.6em}
+  #side #sTot{font-size:clamp(34px,3.4vw,56px);font-weight:900;margin-top:4px}
+  #side #sBoard div{display:flex;justify-content:space-between;padding:8px 2px;border-bottom:1px solid var(--line);font-size:20px}
+  #side #sBoard div:first-child{color:var(--c9);font-weight:800}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <div>
+    <div id="top"><div id="logo">N<b>9</b>NE</div><div id="score">0</div></div>
+    <div id="pips"></div>
+  </div>
+  <div id="stage">
+    <canvas id="cv"></canvas>
+    <div id="clock"></div>
+    <div id="flash"></div>
+    <div id="big"></div>
+  </div>
+  <div id="side">
+    <div><div class="lab" id="sRound">NEXT PLAYER</div><div id="sNow">N9NE</div><div id="sHow">Nine seconds. One finger.</div></div>
+    <div><div class="lab">SCORE</div><div id="sTot">0</div></div>
+    <div><div class="lab">TOP NINE</div><div id="sBoard"></div></div>
+  </div>
+  <div id="foot"><span id="hint">One finger. Nine seconds. Nine rounds.</span><span id="ver">prototype 0.2</span></div>
+</div>
+<script>
+'use strict';
+/* NINE prototype 0.2
+   Nine rounds, nine seconds each, one input (press / release / position).
+   This file is the feel prototype: frame, clock, scoring, sound, board and the rounds built so far. */
+const $=id=>document.getElementById(id);
+const cv=$('cv'),cx=cv.getContext('2d');
+let W=0,H=0,DPR=1;
+function fit(){const r=cv.getBoundingClientRect();DPR=Math.min(2,window.devicePixelRatio||1);W=r.width;H=r.height;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);cx.setTransform(DPR,0,0,DPR,0,0)}
+addEventListener('resize',fit);
+
+/* ---------- sound: everything is synthesized, no files ---------- */
+let AC=null,master=null;
+function audio(){if(AC){if(AC.state==='suspended')AC.resume();return}AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.5;const lim=AC.createDynamicsCompressor();lim.threshold.value=-10;lim.knee.value=6;lim.ratio.value=12;lim.attack.value=.002;lim.release.value=.12;master.connect(lim);lim.connect(AC.destination)}
+document.addEventListener('visibilitychange',()=>{if(AC&&!document.hidden&&AC.state==='suspended')AC.resume()});
+const NB={};
+function tone(f,d=.09,type='sine',v=.25,slide=0){if(!AC)return;const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,f*slide),t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.02)}
+function noise(d=.08,v=.18,hp=1800){if(!AC)return;const t=AC.currentTime;let b=NB[d];if(!b){const n=Math.floor(AC.sampleRate*d);b=NB[d]=AC.createBuffer(1,n,AC.sampleRate);const a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n)}const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=b;f.type='highpass';f.frequency.value=hp;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.002);s.connect(f);f.connect(g);g.connect(master);s.start(t)}
+const SCALE=[0,2,4,7,9,12,14,16,19,21,24];
+const hit=n=>{const s=SCALE[Math.min(SCALE.length-1,n)];tone(392*Math.pow(2,s/12),.14,'triangle',.26);noise(.03,.08,4000)};
+const miss=()=>{tone(150,.2,'sawtooth',.16,.5)};
+const tick=n=>tone(n<=3?880:520,.05,'square',.06);
+
+/* ---------- input: one pointer ---------- */
+const P={x:.5,y:.5,down:false,pressed:false,released:false};
+function pos(e){const r=cv.getBoundingClientRect();P.x=(e.clientX-r.left)/r.width;P.y=(e.clientY-r.top)/r.height}
+$('stage').addEventListener('pointerdown',e=>{pos(e);P.down=true;P.pressed=true;audio()});
+addEventListener('pointermove',e=>pos(e));
+addEventListener('pointerup',e=>{pos(e);if(P.down){P.down=false;P.released=true}});
+addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat){P.down=true;P.pressed=true;audio();e.preventDefault()}});
+addEventListener('keyup',e=>{if(e.code==='Space'){P.down=false;P.released=true}});
+
+/* ---------- juice ---------- */
+let shake=0;const parts=[];
+function burst(x,y,c,n=14){for(let i=0;i<n;i++){const a=Math.random()*6.283,s=60+Math.random()*260;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:.5+Math.random()*.3,t:0,c})}}
+function flash(){const f=$('flash');f.style.transition='none';f.style.opacity=.22;requestAnimationFrame(()=>{f.style.transition='opacity .25s';f.style.opacity=0})}
+function drawParts(dt){for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.t+=dt;if(p.t>p.l){parts.splice(i,1);continue}p.vy+=500*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;cx.globalAlpha=1-p.t/p.l;cx.fillStyle=p.c;cx.fillRect(p.x-2,p.y-2,4,4)}cx.globalAlpha=1}
+const C={c9:'#00aeef',ink:'#eef3f7',dim:'#7d8894',hot:'#ff5a3c',ok:'#7CFFB2',line:'#1b2330'};
+
+/* ---------- rounds ----------
+   Each round: {name, how, init(s), step(s,dt,t), draw(s,t)}; s.pts is what the round has earned (0..1000). */
+const ROUNDS=[
+{ name:'FLICK', how:'Tap each target. Small ones pay more.',
+  init(s){s.n=0;s.combo=0;s.spawn=()=>{const r=Math.max(.035,.085-s.n*.004);s.tg={x:.12+Math.random()*.76,y:.16+Math.random()*.68,r,born:s.t}};s.spawn()},
+  step(s){ if(P.pressed){const g=s.tg,dx=(P.x-g.x)*W,dy=(P.y-g.y)*H,rr=g.r*Math.min(W,H);
+      if(dx*dx+dy*dy<=rr*rr*1.5){const ms=(s.t-g.born)*1000;const gain=Math.round(20+Math.max(0,30-ms/20)+Math.min(8,s.combo)*2);s.pts=Math.min(1000,s.pts+gain);s.combo++;hit(s.combo);burst(g.x*W,g.y*H,C.c9);s.n++;s.spawn()}
+      else{s.combo=0;miss();shake=6}} },
+  draw(s){const g=s.tg,rr=g.r*Math.min(W,H),age=s.t-g.born;cx.strokeStyle=C.c9;cx.lineWidth=2;cx.globalAlpha=Math.max(0,1-age*1.6);cx.beginPath();cx.arc(g.x*W,g.y*H,rr*(1+age*2.2),0,6.283);cx.stroke();cx.globalAlpha=1;cx.fillStyle=C.ink;cx.beginPath();cx.arc(g.x*W,g.y*H,rr,0,6.283);cx.fill();cx.fillStyle='#07090d';cx.beginPath();cx.arc(g.x*W,g.y*H,rr*.36,0,6.283);cx.fill();
+    cx.strokeStyle=C.dim;cx.lineWidth=1;cx.beginPath();cx.moveTo(P.x*W-9,P.y*H);cx.lineTo(P.x*W+9,P.y*H);cx.moveTo(P.x*W,P.y*H-9);cx.lineTo(P.x*W,P.y*H+9);cx.stroke()} },
+{ name:'HOLD', how:'Hold to charge. Let go inside the gap.',
+  init(s){s.v=0;s.shots=0;s.combo=0;s.new=()=>{s.w=Math.max(.05,.14-s.shots*.018);s.c=.35+Math.random()*.55;s.v=0;s.live=true};s.new();s.msg=''},
+  step(s,dt){ if(!s.live)return; if(P.down){s.v=Math.min(1.02,s.v+dt*(.55+s.shots*.07));if(Math.random()<dt*18)tone(180+s.v*700,.03,'sine',.04)}
+    if(s.v>=1.02){s.combo=0;miss();shake=8;s.msg='TOO LATE';s.new()}
+    else if(P.released&&s.v>.02){const d=Math.abs(s.v-s.c);if(d<=s.w/2){const perfect=d<=s.w/8;const gain=(perfect?100:60)+Math.min(5,s.combo)*5;s.pts=Math.min(1000,s.pts+gain);s.combo++;hit(s.combo+(perfect?2:0));burst(W*.5,H*(1-s.c*.8-.1),perfect?C.ok:C.c9,perfect?26:14);if(perfect)flash();s.msg=perfect?'PERFECT':'GOOD';s.shots++}else{s.combo=0;miss();shake=6;s.msg=s.v<s.c?'EARLY':'LATE'}s.new()} },
+  draw(s){const x=W*.5,top=H*.1,h=H*.8,bw=Math.min(90,W*.18);cx.fillStyle='#0d131c';cx.fillRect(x-bw/2,top,bw,h);
+    const gy=top+h*(1-s.c),gh=h*s.w;cx.fillStyle=C.c9;cx.globalAlpha=.28;cx.fillRect(x-bw/2-14,gy-gh/2,bw+28,gh);cx.globalAlpha=1;cx.fillStyle=C.ok;cx.fillRect(x-bw/2-14,gy-1,bw+28,2);
+    cx.fillStyle=C.ink;cx.fillRect(x-bw/2,top+h*(1-s.v),bw,h*s.v);
+    cx.fillStyle=C.dim;cx.font='700 14px system-ui';cx.textAlign='center';cx.fillText(s.msg,x,top-10+0)} },
+{ name:'COUNT', how:'How many lit up? Tap the number.',
+  init(s){s.q=0;s.combo=0;s.ask=()=>{s.k=3+Math.floor(Math.random()*6)+(s.q>2?1:0);s.k=Math.min(9,s.k);s.dots=[];const gap=Math.min(W,H)*.075;for(let i=0,tries=0;i<s.k&&tries<500;tries++){const d={x:.1+Math.random()*.8,y:.08+Math.random()*.5};if(s.dots.every(o=>Math.hypot((o.x-d.x)*W,(o.y-d.y)*H)>gap)){s.dots.push(d);i++}}s.k=s.dots.length;s.show=Math.max(.35,.8-s.q*.09);s.at=s.t};s.ask()},
+  step(s){ const showing=s.t-s.at<s.show; if(P.pressed&&!showing&&P.y>.72){const i=Math.min(8,Math.max(0,Math.floor(P.x*9)));const pick=i+1;
+      if(pick===s.k){s.pts=Math.min(1000,s.pts+Math.round(70+s.q*16));s.combo++;hit(s.combo);burst(P.x*W,P.y*H,C.ok)}else{s.combo=0;miss();shake=6}
+      s.q++;s.ask()} },
+  draw(s){const showing=s.t-s.at<s.show;if(showing){cx.fillStyle=C.ink;for(const d of s.dots){cx.beginPath();cx.arc(d.x*W,d.y*H,Math.min(W,H)*.028,0,6.283);cx.fill()}}
+    const y=H*.74,h=H*.2,w=W/9;cx.font='900 '+Math.round(Math.min(w*.6,h*.6))+'px system-ui';cx.textAlign='center';cx.textBaseline='middle';
+    for(let i=0;i<9;i++){cx.fillStyle=showing?'#0d131c':'#121a26';cx.fillRect(i*w+3,y,w-6,h);cx.fillStyle=showing?C.line:C.ink;cx.fillText(String(i+1),i*w+w/2,y+h/2)}cx.textBaseline='alphabetic'} },
+{ name:'TRACK', how:'Hold on the moving dot. Stay on it.',
+  init(s){s.ph=Math.random()*6;s.on=0;s.gx=.5;s.gy=.5;s.tt=0},
+  step(s,dt){ const k=1+s.t*.07;s.tt+=dt*k;const a=s.ph+s.tt;s.gx=.5+Math.sin(a*1.1)*.34+Math.sin(a*2.3)*.08;s.gy=.5+Math.cos(a*.9)*.3+Math.sin(a*1.7)*.07;
+    const rr=Math.max(.05,.085-s.t*.003)*Math.min(W,H),dx=(P.x-s.gx)*W,dy=(P.y-s.gy)*H;s.rr=rr;
+    s.on=(P.down&&dx*dx+dy*dy<=rr*rr)?s.on+dt:0;
+    if(s.on>0){s.pts=Math.min(1000,s.pts+dt*(125+Math.min(45,s.on*30)));if(Math.random()<dt*7)hit(Math.min(10,Math.floor(s.on*3)));}
+    else if(P.down&&Math.random()<dt*3){tone(120,.05,'sawtooth',.04)} },
+  draw(s){const x=s.gx*W,y=s.gy*H;cx.strokeStyle=s.on>0?C.ok:C.c9;cx.lineWidth=3;cx.beginPath();cx.arc(x,y,s.rr,0,6.283);cx.stroke();cx.fillStyle=s.on>0?C.ok:C.ink;cx.beginPath();cx.arc(x,y,s.rr*.3,0,6.283);cx.fill();
+    if(P.down){cx.strokeStyle=C.dim;cx.lineWidth=1;cx.beginPath();cx.arc(P.x*W,P.y*H,10,0,6.283);cx.stroke()}} },
+{ name:'PEEK', how:'Tap only when it steps out. Early taps cost.',
+  init(s){s.st='wait';s.nx=.6+Math.random()*1.2;s.n=0;s.x=.5;s.msg='';s.at=0;s.combo=0},
+  step(s,dt){ if(s.st==='wait'){s.nx-=dt;
+      if(P.pressed){s.pts=Math.max(0,s.pts-70);s.combo=0;miss();shake=6;s.msg='EARLY';s.nx=.7+Math.random()*1.3}
+      else if(s.nx<=0){s.st='show';s.at=s.t;s.win=Math.max(.28,.6-s.n*.05);s.x=.2+Math.random()*.6;tone(300,.04,'square',.05)} }
+    else if(s.st==='show'){ if(P.pressed){const ms=(s.t-s.at)*1000;s.pts=Math.min(1000,s.pts+Math.round(Math.max(30,230-ms*.42)));s.combo++;hit(s.combo);burst(s.x*W,H*.45,C.ok);s.msg=Math.round(ms)+' ms';s.n++;s.st='wait';s.nx=.5+Math.random()*1.3}
+      else if(s.t-s.at>s.win){s.combo=0;miss();s.msg='TOO SLOW';s.n++;s.st='wait';s.nx=.5+Math.random()*1.3} } },
+  draw(s){const wy=H*.3,wh=H*.5;cx.fillStyle='#0d131c';cx.fillRect(W*.1,wy,W*.8,wh);cx.fillStyle=C.line;cx.fillRect(W*.1,wy,W*.8,6);
+    if(s.st==='show'){const a=Math.min(1,(s.t-s.at)/.08);cx.fillStyle=C.hot;cx.globalAlpha=a;cx.fillRect(s.x*W-W*.045,wy+wh*.2,W*.09,wh*.8);cx.globalAlpha=1}
+    cx.fillStyle=C.dim;cx.font='700 16px system-ui';cx.textAlign='center';cx.fillText(s.msg,W/2,H*.2)} },
+{ name:'CALL', how:'Watch the lights. Tap them back in order.',
+  init(s){s.L=2;s.seq=[];s.ph='show';s.i=0;s.t0=s.t;s.lit=-1;s.in=0;s.combo=0;s.mk=()=>{s.seq=[];for(let i=0;i<s.L;i++)s.seq.push(Math.floor(Math.random()*4));s.ph='show';s.t0=s.t;s.in=0};s.mk()},
+  step(s){ if(s.ph==='show'){const e=(s.t-s.t0-.3)/.42,i=Math.floor(e);const was=s.lit;s.lit=(e>=0&&i<s.seq.length&&e-i<.75)?s.seq[i]:-1;if(s.lit>=0&&s.lit!==was||(s.lit>=0&&was<0))tone(330+s.lit*110,.18,'triangle',.18);if(i>=s.seq.length){s.ph='in';s.lit=-1}}
+    else if(P.pressed){const p=(P.x<.5?0:1)+(P.y<.5?0:2);s.lit=p;s.lt=s.t;tone(330+p*110,.18,'triangle',.2);
+      if(p===s.seq[s.in]){s.in++;if(s.in>=s.seq.length){s.pts=Math.min(1000,s.pts+140+s.L*50);s.combo++;hit(s.combo+2);burst(W/2,H/2,C.ok,22);s.L=Math.min(9,s.L+1);s.mk()}}
+      else{s.combo=0;miss();shake=7;s.mk()} }
+    if(s.ph==='in'&&s.lt&&s.t-s.lt>.15)s.lit=-1 },
+  draw(s){const w=W/2,h=H/2,g=6,cols=[C.c9,C.ok,C.hot,C.ink];for(let p=0;p<4;p++){const x=(p%2)*w,y=Math.floor(p/2)*h;cx.fillStyle=s.lit===p?cols[p]:'#0d131c';cx.fillRect(x+g,y+g,w-2*g,h-2*g)}
+    cx.fillStyle=C.dim;cx.font='700 13px system-ui';cx.textAlign='center';cx.fillText(s.ph==='show'?'WATCH':'NOW YOU ('+s.in+'/'+s.seq.length+')',W/2,H/2+4)} },
+{ name:'SPRAY', how:'Hold to fire. Pull down to keep the sight on the ring.',
+  /* the sight climbs while you hold (same pattern every time, then it sways); letting go resets it */
+  init(s){s.burst=0;s.fire=0;s.streak=0;s.tx=.5;s.ty=.42;s.move=2.4;s.holes=[];s.rec=0;s.rx=0},
+  step(s,dt){ s.move-=dt;if(s.move<=0){s.tx=.22+Math.random()*.56;s.ty=.28+Math.random()*.3;s.move=2.2+Math.random()*.8;tone(260,.05,'square',.05)}
+    if(P.down){s.fire-=dt;if(s.fire<=0){s.fire+=.09;s.burst++;
+        const ax=P.x+s.rx,ay=P.y-s.rec,rr=.06*Math.min(W,H),dx=(ax-s.tx)*W,dy=(ay-s.ty)*H,inside=dx*dx+dy*dy<=rr*rr;
+        s.holes.push({x:ax,y:ay,t:s.t,ok:inside});if(s.holes.length>40)s.holes.shift();noise(.025,.07,2600);
+        if(inside){s.streak++;s.pts=Math.min(1000,s.pts+7+Math.min(4,Math.floor(s.streak/4)));if(s.streak%3===0)hit(Math.min(10,s.streak/3))}else s.streak=0}}
+    else{s.fire=0;s.burst=Math.max(0,s.burst-dt*40)}
+    s.rec=Math.min(.24,s.burst*.017);s.rx=s.burst>14?Math.sin((s.burst-14)*.45)*.05:0 },
+  draw(s){const tx=s.tx*W,ty=s.ty*H,rr=.06*Math.min(W,H);cx.strokeStyle=C.c9;cx.lineWidth=3;cx.beginPath();cx.arc(tx,ty,rr,0,6.283);cx.stroke();cx.globalAlpha=.25;cx.beginPath();cx.arc(tx,ty,rr*.45,0,6.283);cx.stroke();cx.globalAlpha=1;
+    for(const h of s.holes){const a=Math.max(0,1-(s.t-h.t)*1.2);if(a<=0)continue;cx.globalAlpha=a;cx.fillStyle=h.ok?C.ok:C.hot;cx.fillRect(h.x*W-2,h.y*H-2,4,4)}cx.globalAlpha=1;
+    const ax=(P.x+s.rx)*W,ay=(P.y-s.rec)*H;if(P.down&&s.rec>.005){cx.strokeStyle=C.line;cx.lineWidth=1;cx.beginPath();cx.moveTo(P.x*W,P.y*H);cx.lineTo(ax,ay);cx.stroke()}
+    cx.strokeStyle=C.ink;cx.lineWidth=2;cx.beginPath();cx.moveTo(ax-11,ay);cx.lineTo(ax-4,ay);cx.moveTo(ax+4,ay);cx.lineTo(ax+11,ay);cx.moveTo(ax,ay-11);cx.lineTo(ax,ay-4);cx.moveTo(ax,ay+4);cx.lineTo(ax,ay+11);cx.stroke()} },
+{ name:'ECO', how:'Two cards make the number. Tap both.',
+  init(s){s.q=0;s.combo=0;s.mk=()=>{let a,b,c,T;do{a=1+Math.floor(Math.random()*8);b=1+Math.floor(Math.random()*8);T=a+b;c=1+Math.floor(Math.random()*9)}while(a+c===T||b+c===T||T>15);
+      const cards=[a,b,c];for(let i=2;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cards[i],cards[j]]=[cards[j],cards[i]]}s.cards=cards;s.T=T;s.sel=-1;s.flash=0};s.mk()},
+  step(s,dt){ s.flash=Math.max(0,s.flash-dt*3);
+    if(P.pressed&&P.y>.34&&P.y<.86){const i=Math.min(2,Math.max(0,Math.floor((P.x-.06)/.88*3)));
+      if(s.sel<0){s.sel=i;tone(440+i*60,.07,'triangle',.14)}
+      else if(i===s.sel){s.sel=-1;tone(300,.05,'triangle',.08)}
+      else{if(s.cards[i]+s.cards[s.sel]===s.T){s.pts=Math.min(1000,s.pts+40+s.q*8+Math.min(4,s.combo)*5);s.combo++;hit(s.combo+1);burst(W/2,H*.6,C.ok,18);s.flash=1}else{s.combo=0;miss();shake=6}
+        s.q++;s.mk()}} },
+  draw(s){cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle=C.ink;cx.font='900 '+Math.round(Math.min(W,H)*.16)+'px system-ui';cx.fillText('= '+s.T,W/2,H*.19);
+    const cw=W*.88/3,y=H*.36,h=H*.48;for(let i=0;i<3;i++){const x=W*.06+i*cw;cx.fillStyle=s.sel===i?C.c9:'#0d131c';cx.fillRect(x+6,y,cw-12,h);cx.strokeStyle=C.line;cx.lineWidth=2;cx.strokeRect(x+6,y,cw-12,h);
+      cx.fillStyle=s.sel===i?'#07090d':C.ink;cx.font='900 '+Math.round(Math.min(cw*.55,h*.5))+'px system-ui';cx.fillText(String(s.cards[i]),x+cw/2,y+h/2)}cx.textBaseline='alphabetic'} },
+{ name:'CLUTCH', how:'Everything again. Fast.',
+  /* the last round: short cuts of six earlier rounds back to back, 9 seconds in all */
+  med:[['FLICK',1.1],['HOLD',1.7],['PEEK',1.5],['TRACK',1.2],['SPRAY',1.3],['ECO',2.2]],
+  init(s){s.k=-1;s.next=0;s.base=0;s.sub=null},
+  step(s,dt){ const med=this.med;
+    if(s.k<med.length-1&&s.t>=s.next){s.k++;const r=ROUNDS.find(x=>x.name===med[s.k][0]);s.cur=r;s.sub={t:0,pts:0};r.init(s.sub);if(r.name==='PEEK')s.sub.nx=.25+Math.random()*.4;s.next+=med[s.k][1];s.base=s.pts;tone(700,.06,'square',.07)}
+    if(!s.sub)return;s.sub.t+=dt;s.cur.step(s.sub,dt);s.pts=Math.min(1000,Math.round(s.base+s.sub.pts*1.25)) },
+  draw(s){if(!s.sub)return;s.cur.draw(s.sub);const a=Math.max(0,1-s.sub.t*2.2);if(a>0){cx.globalAlpha=a;cx.fillStyle=C.c9;cx.font='900 '+Math.round(Math.min(W,H)*.14)+'px system-ui';cx.textAlign='center';cx.fillText(s.cur.name,W/2,H*.55);cx.globalAlpha=1}} },
+];
+const TOTAL=ROUNDS.length;   // the full game has nine; the prototype runs the rounds that exist so far
+const SECS=9;
+
+/* ---------- flow ---------- */
+let mode='title',ri=0,S=null,total=0,results=[],last=performance.now(),name='';
+const pips=$('pips');
+function drawPips(){side();pips.innerHTML='';for(let i=0;i<TOTAL;i++){const d=document.createElement('div');d.className='pip'+(i<ri?(results[i]>0?' done':' miss'):i===ri&&mode!=='title'&&mode!=='end'?' now':'');pips.appendChild(d)}}
+function big(html){$('big').innerHTML=html}
+function side(){const playing=mode!=='title'&&mode!=='board'&&mode!=='end'&&ri<TOTAL;const r=playing?ROUNDS[ri]:null;
+  const fin=mode==='end'||ri>=TOTAL;$('sRound').textContent=playing?'ROUND '+(ri+1)+' / '+TOTAL:fin?'FINAL':'NEXT PLAYER';
+  $('sNow').textContent=r?r.name:fin?total.toLocaleString():'N9NE';$('sHow').textContent=r?r.how:'Nine seconds. One finger.';
+  $('sTot').textContent=total.toLocaleString();
+  const b=load();$('sBoard').innerHTML=b.length?b.map((e,i)=>'<div><span>'+(i+1)+'. '+e.n.replace(/[<>&]/g,'')+'</span><span>'+e.s.toLocaleString()+'</span></div>').join(''):'<div><span>No scores yet</span><span></span></div>'}
+function title(){mode='title';ri=0;total=0;results=[];P.down=false;P.pressed=false;P.released=false;parts.length=0;shake=0;$('score').textContent='0';drawPips();$('clock').style.transform='scaleX(1)';
+  big('<h1>N<em>9</em>NE</h1><p>Nine seconds. One finger. Beat the board.</p><button class="go" id="go">PLAY</button>');
+  $('go').onclick=()=>{audio();tone(523,.12,'triangle');intro()}}
+function intro(){mode='intro';drawPips();const r=ROUNDS[ri];S={t:-1.6,pts:0};
+  big('<p style="letter-spacing:.3em;color:var(--c9);font-weight:800">ROUND '+(ri+1)+' / '+TOTAL+'</p><h1>'+r.name+'</h1><p>'+r.how+'</p>')}
+function start(){mode='play';big('');S={t:0,pts:0};ROUNDS[ri].init(S);S.lastTick=SECS+1;noise(.05,.12,3000)}
+function finish(){mode='out';S.pts=Math.round(S.pts);results[ri]=S.pts;total+=S.pts;$('score').textContent=total.toLocaleString();tone(660,.1,'triangle');tone(990,.16,'triangle',.18);
+  big('<h1><em>+'+S.pts+'</em></h1><p>'+ROUNDS[ri].name+'</p>');S={t:-1.1,pts:0,out:true};ri++;drawPips()}
+function end(){mode='end';drawPips();const b=load();const lowest=b.length<9?-1:b[b.length-1].s;
+  big('<p style="letter-spacing:.3em;color:var(--c9);font-weight:800">FINAL</p><h1>'+total.toLocaleString()+'</h1>'+(total>lowest?'<input id="nm" maxlength="8" placeholder="YOUR TAG" autocomplete="off">':'')+'<button class="go" id="go">'+(total>lowest?'SAVE':'AGAIN')+'</button>');
+  const nm=$('nm');if(nm){nm.value=name;setTimeout(()=>nm.focus(),50)}
+  $('go').onclick=()=>{if(nm){name=(nm.value||'PLAYER').toUpperCase().slice(0,8);save(name,total)}board()}}
+/* the board lives in localStorage; when storage is blocked (private mode, file pages) it lives in memory for the session */
+let memBoard=[];
+function load(){try{const v=localStorage.getItem('nine_board');if(v!==null)return JSON.parse(v)}catch(e){}return memBoard.slice()}
+function save(n,s){const b=load();b.push({n,s,t:Date.now()});b.sort((a,c)=>c.s-a.s);memBoard=b.slice(0,9);try{localStorage.setItem('nine_board',JSON.stringify(memBoard))}catch(e){}}
+function board(){mode='board';side();const b=load();let h='<p style="letter-spacing:.3em;color:var(--c9);font-weight:800">TOP NINE</p><div id="board">';
+  b.forEach((e,i)=>{h+='<div class="'+(e.n===name&&e.s===total?'me':'')+'"><span>'+(i+1)+'. '+e.n.replace(/[<>&]/g,'')+'</span><span>'+e.s.toLocaleString()+'</span></div>'});
+  if(!b.length)h+='<div><span>No scores yet</span><span></span></div>';h+='</div><button class="go" id="go">NEXT PLAYER</button>';big(h);$('go').onclick=title}
+
+function frame(now){const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
+  cx.clearRect(0,0,W,H);cx.save();if(shake>0){cx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake=Math.max(0,shake-dt*40)}
+  if(mode==='intro'){S.t+=dt;if(S.t>=0)start()}
+  else if(mode==='play'){S.t+=dt;const left=SECS-S.t;$('clock').style.transform='scaleX('+Math.max(0,left/SECS)+')';$('clock').style.background=left<3?C.hot:C.c9;
+    const sec=Math.ceil(left);if(sec<S.lastTick&&sec<=5&&sec>0){S.lastTick=sec;tick(sec)}
+    const r=ROUNDS[ri];r.step(S,dt);r.draw(S);
+    cx.fillStyle=C.dim;cx.font='800 13px system-ui';cx.textAlign='left';cx.fillText(r.name,14,26);if(r.how&&W>=560){const nw=cx.measureText(r.name).width;cx.globalAlpha=.6;cx.font='600 12px system-ui';cx.fillText(r.how,24+nw,26);cx.globalAlpha=1}cx.textAlign='right';cx.fillStyle=C.ink;cx.font='900 20px system-ui';cx.fillText('+'+Math.round(S.pts),W-14,30);
+    if(left<=0)finish()}
+  else if(mode==='out'){S.t+=dt;if(S.t>=0){if(ri>=TOTAL)end();else intro()}}
+  drawParts(dt);cx.restore();P.pressed=false;P.released=false;requestAnimationFrame(frame)}
+fit();title();requestAnimationFrame(frame);
+window.__nine={get mode(){return mode},get ri(){return ri},get total(){return total},get S(){return S},P,ROUNDS,step:frame};
+</script>
+</body>
+</html>
