@@ -31,7 +31,7 @@ The full table, with the raw before/after reports, is in [`docs/webstorm-inspect
 
 - The split that worked: **the agent writes and measures, the IDE reviews.** The inspector has no stake in the code and no memory of why a line was written, which is exactly what a second reader should be.
 - The command-line inspector fits an agent workflow well. It produces a machine-readable report, so the agent can answer it line by line, and the answers can be checked into the repository next to the report.
-- "Kept, with a reason" turned out to be as useful as "fixed". Writing the reason down forced a real check each time. One of the six fixes started as a finding the agent first wanted to keep.
+- "Kept, with a reason" turned out to be as useful as "fixed". Writing the reason down forced a real check each time.
 - A per-frame duplicate lookup is the kind of thing a simulator never catches (the game still plays the same) and a human skims past. The inspector does not skim.
 
 ## What this is not
