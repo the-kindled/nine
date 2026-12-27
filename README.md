@@ -2,7 +2,7 @@
 
 Nine rounds. Nine seconds each. One finger.
 
-NINE is a browser mini-game for event booths: nine tiny skill tests played back to back, about 90 seconds per player, ending on a top-nine leaderboard. On wide screens (1100px and up) a spectator column shows the current round, its rule, the live score and the board for the people waiting in line.
+NINE is a browser mini-game for event booths: nine tiny skill tests played back to back, about 90 seconds per player, ending on a top-nine leaderboard. On wide screens (1100px and up) a spectator column shows the people waiting in line the current round, the seconds left, where this run stands on the board right now, and how many points it needs to pass the next name.
 
 Every round is one step higher in the sky: round 1 starts at dawn near the ground, round 5 is inside the clouds, round 9 is in space.
 

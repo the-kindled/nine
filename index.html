@@ -54,8 +54,13 @@ canvas{display:block}
   #side #sNow{font-size:clamp(44px,4.6vw,78px);font-weight:900;line-height:1;margin-top:8px;text-shadow:0 5px 0 rgba(0,10,60,.4)}
   #side #sHow{font-weight:700;font-size:20px;margin-top:10px;min-height:2.6em}
   #side #sTot{font-size:clamp(38px,3.8vw,62px);font-weight:900;margin-top:4px;color:var(--c9);text-shadow:0 4px 0 rgba(0,10,60,.4)}
+  #side #sRow{display:flex;justify-content:space-between;gap:12px}
+  #side #sSecBox{text-align:right;visibility:hidden}#side #sSecBox.on{visibility:visible}
+  #side #sSec{font-size:clamp(64px,7vw,116px);line-height:.9;font-weight:900;text-shadow:0 5px 0 rgba(0,10,60,.4)}#side #sSec.hot{color:var(--hot)}
+  #side #sGoal{font-weight:900;font-size:clamp(20px,1.9vw,30px);line-height:1.2;min-height:2.4em;margin-top:-8px}#side #sGoal b{color:var(--c9)}
+  #side #sBoard div.you{background:var(--c9);color:#2b1d00;border-radius:12px;padding-left:12px;padding-right:12px}
   #side #sBoard div{font-size:21px}
-  #side #sBoard div:first-child{color:var(--c9)}
+  #side #sBoard div:first-child:not(.you){color:var(--c9)}
 }
 </style>
 </head>
@@ -75,7 +80,8 @@ canvas{display:block}
   </div>
   <div id="side">
     <div><div class="lab" id="sRound">NEXT PLAYER</div><div id="sNow">N9NE</div><div id="sHow">Nine seconds. One finger.</div></div>
-    <div><div class="lab">SCORE</div><div id="sTot">0</div></div>
+    <div id="sRow"><div><div class="lab">SCORE</div><div id="sTot">0</div></div><div id="sSecBox"><div class="lab">SECONDS</div><div id="sSec">9</div></div></div>
+    <div id="sGoal"></div>
     <div><div class="lab">TOP NINE</div><div id="sBoard"></div></div>
   </div>
   <div id="foot"><span id="hint">One finger. Nine seconds. Nine rounds.</span><span id="ver">v0.4</span></div>
@@ -296,7 +302,14 @@ function side(){const r=live()&&ri<TOTAL?ROUNDS[ri]:null,fin=mode==='end'||(mode
   $('sRound').textContent=r?'ROUND '+(ri+1)+' / '+TOTAL:fin?'FINAL':'NEXT PLAYER';
   $('sNow').textContent=r?r.name:fin?total.toLocaleString():'YOU?';$('sHow').textContent=r?r.how:fin?'':'Nine rounds. Nine seconds each. One finger.';
   $('sTot').textContent=total.toLocaleString();
-  const b=load();$('sBoard').innerHTML=b.length?b.map((e,i)=>'<div><span>'+(i+1)+'. '+clean(e.n)+'</span><span>'+e.s.toLocaleString()+'</span></div>').join(''):'<div><span>Be the first</span><span></span></div>'}
+  $('sSecBox').className=mode==='play'?'on':'';if(!live()&&mode!=='end')$('sGoal').innerHTML='';race(total)}
+/* for the people in line: where this run stands right now, and what it has to beat next */
+let raceKey='';
+function race(now){const b=load(),you=live(),key=mode+now+b.length+(b[0]?b[0].s:0);if(key===raceKey)return;raceKey=key;
+  let at=b.findIndex(e=>now>e.s);if(at<0)at=b.length;const rows=b.map(e=>({n:clean(e.n),s:e.s}));
+  if(you&&at<9)rows.splice(at,0,{n:'THIS RUN',s:now,you:1});
+  $('sBoard').innerHTML=rows.length?rows.slice(0,9).map((e,i)=>'<div'+(e.you?' class="you"':'')+'><span>'+(i+1)+'. '+e.n+'</span><span>'+e.s.toLocaleString()+'</span></div>').join(''):'<div><span>Be the first</span><span></span></div>';
+  if(you)$('sGoal').innerHTML=!b.length?'First run of the day':at===0?'<b>In the lead</b> by '+(now-b[0].s).toLocaleString():'<b>'+(b[at-1].s-now+1).toLocaleString()+'</b> to pass '+clean(b[at-1].n)}
 function letGo(){P.down=false;P.pressed=false;P.released=false}
 
 /* ---------- attract loop: with nobody playing, the title takes turns with short silent demos ---------- */
@@ -325,7 +338,7 @@ function attract(dt){AT.t+=dt;
 /* ---------- one run ---------- */
 function intro(){mode='intro';alt=ri;drawPips();const r=ROUNDS[ri];S={t:-1.6,pts:0};$('clock').style.transform='scaleX(1)';
   big('<div class="lab">ROUND '+(ri+1)+' / '+TOTAL+'</div><h1 class="pop">'+r.name+'</h1><p>'+r.how+'</p>')}
-function start(){mode='play';big('');S={t:0,pts:0};ROUNDS[ri].init(S);S.lastTick=SECS+1;noise(.05,.12,3000)}
+function start(){mode='play';side();big('');S={t:0,pts:0};ROUNDS[ri].init(S);S.lastTick=SECS+1;noise(.05,.12,3000)}
 function finish(){mode='out';S.pts=Math.round(S.pts);results[ri]=S.pts;total+=S.pts;$('score').textContent=total.toLocaleString();tone(660,.1,'triangle');tone(990,.16,'triangle',.18);pulse=1;
   big('<div class="lab">'+ROUNDS[ri].name+'</div><h1 class="pop"><em>+'+S.pts+'</em></h1>');S={t:-1.1,pts:0,out:true};ri++;drawPips()}
 function end(){mode='end';idle=0;letGo();drawPips();$('clock').style.transform='scaleX(0)';const b=load(),lowest=b.length<9?-1:b[b.length-1].s;qualifies=total>lowest;
@@ -354,7 +367,8 @@ function frame(now){const ms=now-last,dt=Math.max(0,Math.min(.1,ms/1000));last=n
   else if(mode==='intro'){S.t+=dt;if(S.t>=0)start()}
   else if(mode==='play'){S.t+=dt;const left=SECS-S.t,ck=$('clock');ck.style.transform='scaleX('+Math.max(0,left/SECS)+')';ck.style.background=left<3?C.hot:C.c9;
     const sec=Math.ceil(left);if(sec<S.lastTick&&sec<=5&&sec>0){S.lastTick=sec;tick(sec)}
-    const r=ROUNDS[ri],was=S.pts;r.step(S,dt);r.draw(S);if(S.pts-was>=60)pulse=Math.max(pulse,.5);label(r,'+'+Math.round(S.pts));
+    if(S.lastSec!==sec){S.lastSec=sec;const e=$('sSec');e.textContent=Math.max(0,sec);e.className=sec<=3?'hot':''}
+    const r=ROUNDS[ri],was=S.pts;r.step(S,dt);r.draw(S);if(S.pts-was>=60)pulse=Math.max(pulse,.5);label(r,'+'+Math.round(S.pts));const nowTot=total+Math.round(S.pts);if(S.lastTot!==nowTot){S.lastTot=nowTot;$('sTot').textContent=nowTot.toLocaleString();race(nowTot)}
     if(left<=0)finish()}
   else if(mode==='out'){S.t+=dt;if(S.t>=0){if(ri>=TOTAL)end();else intro()}}
   drawParts(dt);cx.restore();P.pressed=false;P.released=false;requestAnimationFrame(frame)}
