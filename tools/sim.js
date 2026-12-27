@@ -13,7 +13,7 @@ function deep() { const f = function () { return deep(); }; return new Proxy(f, 
 
 function makePage() {
   const els = {};
-  const ctxStub = new Proxy({}, { get: (t, k) => (k in t ? t[k] : k === 'measureText' ? (s => ({ width: String(s).length * 8 })) : () => {}), set: (t, k, v) => { t[k] = v; return true; } });
+  const ctxStub = new Proxy({}, { get: (t, k) => (k in t ? t[k] : /Gradient$/.test(String(k)) ? (() => ({ addColorStop() {} })) : k === 'measureText' ? (s => ({ width: String(s).length * 8 })) : () => {}), set: (t, k, v) => { t[k] = v; return true; } });
   const el = id => els[id] || (els[id] = { id, style: {}, innerHTML: '', textContent: '', className: '', value: '', children: [],
     getContext: () => ctxStub, getBoundingClientRect: () => ({ left: 0, top: 0, width: W, height: H }),
     addEventListener() {}, appendChild(c) { this.children.push(c); }, focus() {} });
