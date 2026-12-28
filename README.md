@@ -31,7 +31,7 @@ No build step, no dependencies, nothing to download at run time: one HTML file. 
 | 6 | CALL | Watch the lanterns, tap them back in order. |
 | 7 | SPRAY | Hold to blow; pull down to stay on the ring as the wind climbs. |
 | 8 | ECO | Two of three weights make the number. Tap both. |
-| 9 | CLUTCH | Six earlier rounds again, cut short, back to back. A miss pops one of the eight balloons earned so far; each one still tied on at the end pays 25. |
+| 9 | CLUTCH | Six earlier rounds again, cut short, back to back. A miss pops the biggest of the balloons earned so far; each one still tied on at the end pays 25. |
 
 ## Art and sound
 
