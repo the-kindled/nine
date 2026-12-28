@@ -4,7 +4,7 @@ Nine rounds. Nine seconds each. One finger.
 
 NINE is a browser mini-game for event booths: nine tiny skill tests played back to back, about two minutes per player, ending on a top-nine leaderboard. On wide screens (1100px and up) a spectator column shows the people waiting in line the current round, the seconds left, where this run stands on the board right now, and how many points it needs to pass the next name.
 
-A small fox pilot wants to reach space. Every finished round ties one more balloon to its paw, as big as the points that round earned, and carries it one step higher: dawn over the hills in round 1, the clouds in round 5, space in round 9. The balloons over the fox on the last screen are the score sheet, minus any that popped in the last round.
+A small fox pilot wants to reach space. Every finished round ties one more balloon to its paw, as big as the points that round earned, and carries it one step higher: dawn over the hills in round 1, the clouds in round 5, space in round 9. The balloons over the fox on the last screen are the score sheet: each one carries the points it earned, and any that popped in the last round stay as a dashed outline.
 
 ## Built to be left alone at a booth
 
