@@ -83,6 +83,17 @@ canvas{display:block}
 #big .over{margin-top:14px;background:var(--red);color:#fff;border:5px solid var(--ink);border-radius:18px;padding:8px 26px 11px;font-size:clamp(26px,6.4vmin,62px);line-height:1.1;transform:rotate(-2deg);animation:pop .35s .2s cubic-bezier(.2,1.9,.4,1) backwards;box-shadow:0 7px 0 var(--ink)}
 @media (prefers-reduced-motion:reduce){#big .over{animation:none}}
 #side #sGoal small{display:block;font-size:20px;margin-top:6px}
+/* a phone held sideways: little height, so everything on the cards gets smaller and the board goes in two columns */
+@media (max-height:500px) and (min-aspect-ratio:1/1){
+  #foot{display:none}#top{padding:4px 14px 3px}#logo,#score{font-size:19px}#pips{padding-bottom:5px}.pip{height:10px;border-width:2px}#stage{margin-bottom:8px}
+  #big,#big:has(.go):not(.fin){padding:8px}#big h1{font-size:62px}#big .lab{font-size:14px;padding:3px 14px;margin-bottom:6px}#big p{margin-top:8px;font-size:15px;padding:5px 16px 7px}
+  #big .act{margin-top:8px;font-size:17px;padding:4px 14px 6px}#big .go{margin-top:12px;font-size:24px;padding:9px 34px 11px}#big .go.two{margin-top:9px;font-size:14px;padding:6px 18px 8px}
+  #big.fin{padding:0 0 8px 34%}#big.fin h1{font-size:50px}#big .no1{font-size:24px}#big input{margin-top:8px;font-size:19px;padding:4px 10px}#big .over{margin-top:8px;font-size:24px}
+  #board{display:grid;grid-template-rows:repeat(5,auto);grid-auto-flow:column;grid-auto-columns:1fr;column-gap:26px;width:min(480px,62%);padding:5px 14px}#board div{font-size:15px;padding:2px 4px}#board div+div{border-top:0}
+}
+#board span{white-space:nowrap}
+@media (max-height:360px) and (min-aspect-ratio:1/1){#board{width:66%;column-gap:16px;padding:3px 10px}#board div{font-size:12px;padding:1px 2px}}
+@media (max-height:700px) and (max-aspect-ratio:1/1){#big{padding:10px}#board div{font-size:16px;padding:3px 4px}#board~.go{margin-top:14px;font-size:22px;padding:10px 30px 13px}#board~.go.two{margin-top:10px;font-size:15px;padding:7px 18px 9px}}
 </style>
 </head>
 <body>
@@ -449,7 +460,7 @@ function cast(dt){if(HEADLESS)return;moodT=Math.max(0,moodT-dt);const u=Math.min
   if(hH>90){hx2.clearRect(0,0,hW,hH);const n=got.length,h=Math.min(hH*(n>7?.44:n>4?.52:n?.62:.8),hW*.62);const top=mode==='title'&&load()[0];if(top&&drawQR(hx2,hW,hH,dare(top.s,clean(top.n))));else if(mode==='title')spr('peek',hW/2,hH-4,h*1.05,{c:hx2,ay:1,sy:1+Math.sin(skyT*4)*.025,r:Math.sin(skyT*2.4)*.03});else if(mode==='board')drawQR(hx2,hW,hH);else fox(hx2,hW*.42,hH-h*.56,h,mode==='play'?mood:'float',mode==='play'?kept:mode==='end'||ri>=TOTAL?got.filter((v,i)=>!lost.includes(i)):got)}}
 const SPOT={FLICK:[.09,.8,.27],HOLD:[.12,.8,.3],COUNT:[.045,.64,.13],TRACK:[.1,.8,.3],PEEK:[.07,.5,.2],ECO:[.09,.32,.18],CALL:[.5,.33,.2],CLUTCH:[.1,.72,.26]};
 function mate(r){if(HEADLESS||W<=H||!SPOT[r.name])return;const p=r.name==='CLUTCH'?CS():SPOT[r.name];const u=H,jump=mood==='cheer'?Math.abs(Math.sin(skyT*11))*u*.035:mood==='shock'&&S.pop?-u*.07*Math.sin(Math.min(1,moodT/.7)*3.14):0;const got=results.slice(0,ri).map((v,i)=>[v,i]).filter(e=>!S.pop||!S.pop.includes(e[1])).map(e=>e[0]);fox(cx,p[0]*W,p[1]*H-jump,p[2]*u,mood,got)}
-function label(r,right){cx.font='24px '+FONT;const nw=cx.measureText(r.name).width;cx.font='20px '+FONT;const tw=W>=620&&!(W>H&&S&&S.t>2.6)?cx.measureText(r.how).width+16:0;cx.fillStyle=INK;rr(12,20,nw+tw+30,40,14);cx.fill();txt(r.name,27,41,24,'left',SUN,0);if(tw)txt(r.how,43+nw,41,20,'left','#fff',0);else if(W<=H||W<620){const z=Math.min(18,W*.047);cx.font=z+'px '+FONT;const l=cx.measureText(r.how).width,f=Math.min(1,(W-52)/l);cx.fillStyle=INK;rr(12,66,l*f+26,32,12);cx.fill();txt(r.how,25,82,z*f,'left','#fff',0)}
+function label(r,right){cx.font='24px '+FONT;const nw=cx.measureText(r.name).width;cx.font='20px '+FONT;const tw=W>=620&&!(H<330&&r.name==='ECO')&&!(W>H&&S&&S.t>2.6)?cx.measureText(r.how).width+16:0;cx.fillStyle=INK;rr(12,20,nw+tw+30,40,14);cx.fill();txt(r.name,27,41,24,'left',SUN,0);if(tw)txt(r.how,43+nw,41,20,'left','#fff',0);else if(W<=H||W<620){const z=Math.min(18,W*.047);cx.font=z+'px '+FONT;const l=cx.measureText(r.how).width,f=Math.min(1,(W-52)/l);cx.fillStyle=INK;rr(12,66,l*f+26,32,12);cx.fill();txt(r.how,25,82,z*f,'left','#fff',0)}
   cx.font='26px '+FONT;const rw=cx.measureText(right).width;cx.fillStyle=INK;rr(W-rw-42,20,rw+30,40,14);cx.fill();txt(right,W-27,41,26,'right','#fff',0)}
 function frame(now){const ms=now-last,dt=Math.max(0,Math.min(.1,ms/1000));last=now;pace(ms);watchIdle(dt);drawSky(dt);
   cx.clearRect(0,0,W,H);cx.save();if(shake>0){cx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake=Math.max(0,shake-dt*40)}
