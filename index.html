@@ -82,6 +82,7 @@ canvas{display:block}
 @media (min-width:1100px) and (min-aspect-ratio:4/3){#big .go.two{display:none}}
 #big .over{margin-top:14px;background:var(--red);color:#fff;border:5px solid var(--ink);border-radius:18px;padding:8px 26px 11px;font-size:clamp(26px,6.4vmin,62px);line-height:1.1;transform:rotate(-2deg);animation:pop .35s .2s cubic-bezier(.2,1.9,.4,1) backwards;box-shadow:0 7px 0 var(--ink)}
 @media (prefers-reduced-motion:reduce){#big .over{animation:none}}
+#side #sGoal small{display:block;font-size:20px;margin-top:6px}
 </style>
 </head>
 <body>
@@ -344,20 +345,20 @@ function side(){const at=mode==='out'?ri-1:ri,r=live()?ROUNDS[at]:null,fin=mode=
   $('sRound').textContent=r?'ROUND '+(at+1)+' / '+TOTAL:fin?(place()==='FINAL'?'THIS RUN':'YOUR PLACE'):'NEXT PLAYER';
   $('sNow').textContent=r?r.name:fin?place():'YOU?';$('side').className=r?'on':mode==='board'?'bd':'';$('sHow').textContent=r?r.how:fin?'':'Nine rounds. Nine seconds each. One finger.';
   $('sTot').textContent=total.toLocaleString();
-  $('sSecBox').className=mode==='play'?'on':'';const top=load()[0];$('sRow').style.display=live()?'':'none';if(!live()&&mode!=='end')$('sGoal').innerHTML=top?'Beat <b>'+top.s.toLocaleString()+'</b> to take first place':'<b>First place is open.</b>';race(total)}
+  $('sSecBox').className=mode==='play'?'on':'';const top=load()[0];$('sRow').style.display=live()?'':'none';if(!live()&&mode!=='end')$('sGoal').innerHTML=top?'Beat <b>'+top.s.toLocaleString()+'</b> to take first place<small>Here, or on your phone:</small>':'<b>First place is open.</b>';race(total)}
 /* for the people in line: where this run stands right now, and what it has to beat next */
 const place=()=>{const b=load(),i=b.findIndex(e=>total>e.s),at=i<0?b.length:i;return at<9?['1ST','2ND','3RD'][at]||(at+1)+'TH':'FINAL'};
 let raceKey='';
 function race(now){const b=load(),you=live()||mode==='end'&&qualifies!==null,key=mode+now+b.length+(b[0]?b[0].s:0);if(key===raceKey)return;raceKey=key;
   let at=b.findIndex(e=>now>e.s);if(at<0)at=b.length;const rows=b.map(e=>({n:clean(e.n),s:e.s}));
   if(you&&at<9)rows.splice(at,0,{n:'THIS RUN',s:now,you:1});
-  $('sBoard').innerHTML=rows.length?rows.slice(0,9).map((e,i)=>'<div'+(e.you?' class="you"':'')+'><span>'+(i+1)+'. '+e.n+'</span><span>'+e.s.toLocaleString()+'</span></div>').join(''):'<div><span>Be the first</span><span></span></div>';
+  $('sBoard').innerHTML=rows.length?rows.slice(0,mode==='title'&&window.innerHeight<1000?5:9).map((e,i)=>'<div'+(e.you?' class="you"':'')+'><span>'+(i+1)+'. '+e.n+'</span><span>'+e.s.toLocaleString()+'</span></div>').join(''):'<div><span>Be the first</span><span></span></div>';
   if(you)$('sGoal').innerHTML=!b.length?(mode==='end'?'<b>First place</b>':'First run of the day'):at===0?'<b>'+(mode==='end'?'First place':'In the lead')+'</b> by '+(now-b[0].s).toLocaleString():'<b>'+(b[at-1].s-now+1).toLocaleString()+'</b> '+(mode==='end'?'short of ':'to pass ')+clean(b[at-1].n)}
 /* ---------- take it with you: the score screen shows a code; a phone that reads it opens the same game with that score to beat.
    No server: the score and the tag travel in the link. */
 const HOME='https://the-kindled.github.io/nine/';
 const duel=(()=>{if(typeof location==='undefined'||typeof URLSearchParams==='undefined')return null;const q=new URLSearchParams(location.search),s=Math.floor(Number(q.get('b')));return s>0&&s<=9000?{s,n:clean((q.get('n')||'').toUpperCase()).slice(0,8)||'A FRIEND'}:null})();
-const dare=()=>HOME+'?b='+total+(name?'&n='+encodeURIComponent(name.replace(/[^\w .-]/g,'')):'');
+const dare=(s=total,n=name)=>HOME+'?b='+s+(n?'&n='+encodeURIComponent(n.replace(/[^\w .-]/g,'')):'');
 /* QR code, version 4, level L, byte mode: 33x33 squares, room for 78 bytes. Returns rows of booleans, or null when the text is too long */
 function qr(text){const N=33,b=[...unescape(encodeURIComponent(text))].map(c=>c.charCodeAt(0));if(b.length>78)return null;
   const bits=[],put=(v,n)=>{for(let i=n-1;i>=0;i--)bits.push(v>>i&1)};put(4,4);put(b.length,8);b.forEach(v=>put(v,8));put(0,Math.min(4,640-bits.length));while(bits.length%8)bits.push(0);
@@ -374,10 +375,10 @@ function qr(text){const N=33,b=[...unescape(encodeURIComponent(text))].map(c=>c.
   let i=0;for(let r=N-1;r>=1;r-=2){if(r===6)r=5;for(let v=0;v<N;v++)for(let j=0;j<2;j++){const x=r-j,y=(r+1&2)===0?N-1-v:v;if(F[y][x])continue;const on=i<800&&all[i>>3]>>(7-(i&7))&1;i++;M[y][x]=!!on!==((x+y)%2===0)}}
   return M}
 let qrFor='',qrM=null;
-function drawQR(c,w,h){const u=dare();if(u!==qrFor){qrFor=u;qrM=qr(u)}if(!qrM)return;const s=Math.floor(Math.min(w,h)/41);if(s<2)return;const z=s*41,x=Math.round((w-z)/2),y=Math.round((h-z)/2);
-  c.fillStyle='#fff';c.fillRect(x,y,z,z);c.fillStyle=INK;qrM.forEach((r,j)=>r.forEach((v,i)=>{if(v)c.fillRect(x+(i+4)*s,y+(j+4)*s,s,s)}))}
+function drawQR(c,w,h,u=dare()){if(u!==qrFor){qrFor=u;qrM=qr(u)}const s=Math.floor(Math.min(w,h)/41);if(!qrM||s<3)return false;const z=s*41,x=Math.round((w-z)/2),y=Math.round((h-z)/2);
+  c.fillStyle='#fff';c.fillRect(x,y,z,z);c.fillStyle=INK;qrM.forEach((r,j)=>r.forEach((v,i)=>{if(v)c.fillRect(x+(i+4)*s,y+(j+4)*s,s,s)}));return true}
 /* on a phone there is no side column, so the same link goes out through the share sheet, or the clipboard */
-function send(){const t='I got '+total.toLocaleString()+' in NINE. Beat it: ',b=$('dare');if(navigator.share)navigator.share({text:t,url:dare()}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(t+dare()).then(()=>{b.textContent='LINK COPIED'},()=>{b.textContent=dare()})}
+function send(){const t='I got '+total.toLocaleString()+' in NINE. Beat it: ',b=$('dare');if(navigator.share)navigator.share({text:t,url:dare()}).catch(()=>{});else{const show=()=>{b.textContent=dare();b.style.cssText='user-select:text;-webkit-user-select:text;font-size:14px;letter-spacing:0;word-break:break-all;max-width:90%'};navigator.clipboard?navigator.clipboard.writeText(t+dare()).then(()=>{b.textContent='LINK COPIED'},show):show()}}
 function letGo(){P.down=false;P.pressed=false;P.released=false}
 
 /* ---------- attract loop: with nobody playing, the title takes turns with short silent demos ---------- */
@@ -445,7 +446,7 @@ function cast(dt){if(HEADLESS)return;moodT=Math.max(0,moodT-dt);const u=Math.min
     if(k<1){const x0=W*.5,y0=H*.24,x1=X+h*.27,y1=Y-h*.95;spr((ri-1)%2?'yellow':'red',x0+(x1-x0)*e,y0+(y1-y0)*e-Math.sin(e*3.14)*u*.1,b*ease(t/.3)*(1-.5*e),{r:Math.sin(t*9)*.12})}else if(!S.tied){S.tied=1;tone(784,.12,'triangle',.2);for(let i=0;i<12;i++){const a=i*.5236;parts.push({x:X+h*.27,y:Y-h*.95,vx:Math.cos(a)*170,vy:Math.sin(a)*170,l:.55,t:0,c:i%2?SUN:'#fff'})}}}
   else if(mode==='end'){const alive=results.filter((v,i)=>!lost.includes(i));W>H?fox(cx,W*.21,H*.75,u*.4,'cheer',results,1,1,1):fox(cx,W*.42,H*.42,u*.28,'cheer',alive)};
   if(mode==='board'&&W>H&&results.length)fox(cx,W*.13,H*.76,u*.3,'wave',results.filter((v,i)=>!lost.includes(i)));
-  if(hH>90){hx2.clearRect(0,0,hW,hH);const n=got.length,h=Math.min(hH*(n>7?.44:n>4?.52:n?.62:.8),hW*.62);if(mode==='title')spr('peek',hW/2,hH-4,h*1.05,{c:hx2,ay:1,sy:1+Math.sin(skyT*4)*.025,r:Math.sin(skyT*2.4)*.03});else if(mode==='board')drawQR(hx2,hW,hH);else fox(hx2,hW*.42,hH-h*.56,h,mode==='play'?mood:'float',mode==='play'?kept:mode==='end'||ri>=TOTAL?got.filter((v,i)=>!lost.includes(i)):got)}}
+  if(hH>90){hx2.clearRect(0,0,hW,hH);const n=got.length,h=Math.min(hH*(n>7?.44:n>4?.52:n?.62:.8),hW*.62);const top=mode==='title'&&load()[0];if(top&&drawQR(hx2,hW,hH,dare(top.s,clean(top.n))));else if(mode==='title')spr('peek',hW/2,hH-4,h*1.05,{c:hx2,ay:1,sy:1+Math.sin(skyT*4)*.025,r:Math.sin(skyT*2.4)*.03});else if(mode==='board')drawQR(hx2,hW,hH);else fox(hx2,hW*.42,hH-h*.56,h,mode==='play'?mood:'float',mode==='play'?kept:mode==='end'||ri>=TOTAL?got.filter((v,i)=>!lost.includes(i)):got)}}
 const SPOT={FLICK:[.09,.8,.27],HOLD:[.12,.8,.3],COUNT:[.045,.64,.13],TRACK:[.1,.8,.3],PEEK:[.07,.5,.2],ECO:[.09,.32,.18],CALL:[.5,.33,.2],CLUTCH:[.1,.72,.26]};
 function mate(r){if(HEADLESS||W<=H||!SPOT[r.name])return;const p=r.name==='CLUTCH'?CS():SPOT[r.name];const u=H,jump=mood==='cheer'?Math.abs(Math.sin(skyT*11))*u*.035:mood==='shock'&&S.pop?-u*.07*Math.sin(Math.min(1,moodT/.7)*3.14):0;const got=results.slice(0,ri).map((v,i)=>[v,i]).filter(e=>!S.pop||!S.pop.includes(e[1])).map(e=>e[0]);fox(cx,p[0]*W,p[1]*H-jump,p[2]*u,mood,got)}
 function label(r,right){cx.font='24px '+FONT;const nw=cx.measureText(r.name).width;cx.font='20px '+FONT;const tw=W>=620&&!(W>H&&S&&S.t>2.6)?cx.measureText(r.how).width+16:0;cx.fillStyle=INK;rr(12,20,nw+tw+30,40,14);cx.fill();txt(r.name,27,41,24,'left',SUN,0);if(tw)txt(r.how,43+nw,41,20,'left','#fff',0);else if(W<=H||W<620){const z=Math.min(18,W*.047);cx.font=z+'px '+FONT;const l=cx.measureText(r.how).width,f=Math.min(1,(W-52)/l);cx.fillStyle=INK;rr(12,66,l*f+26,32,12);cx.fill();txt(r.how,25,82,z*f,'left','#fff',0)}
