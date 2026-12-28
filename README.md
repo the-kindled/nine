@@ -12,6 +12,10 @@ A small fox pilot wants to reach space. Every finished round ties one more ballo
 - **Walk-aways.** If a player leaves mid-run, the page drops the run after 25 seconds without a touch. The score screen and the board go back to the title after 20 seconds, and a score that made the top nine is kept.
 - **Weak hardware.** If frames stay slow for about a second, the game draws the sky coarser and less often.
 
+## Take the challenge with you
+
+After a run, the board screen shows a QR code. A phone that reads it opens the same game with that player's score to beat ("MIO got 6,235. Can you beat it?"), so people in the line can play before they reach the booth. On a phone, the board has a SEND THE CHALLENGE button that shares the same link. There is no server: the score and the tag travel in the link, and the code is drawn by the page itself. It is a friendly dare, not a verified score.
+
 ## Run it
 
 No build step, no dependencies, nothing to download at run time: one HTML file. Open `index.html` in a modern browser.
