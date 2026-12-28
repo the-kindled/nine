@@ -317,15 +317,16 @@ const ROUNDS=[
   step(s,dt){ const med=this.med;
     if(s.k<med.length-1&&s.t>=s.next){s.k++;const r=ROUNDS.find(x=>x.name===med[s.k][0]);s.cur=r;s.sub={t:0,pts:0};r.init(s.sub);if(r.name==='PEEK')s.sub.nx=.25+Math.random()*.4;if(r.name==='HOLD')s.sub.c=.3+Math.random()*.3;s.next+=med[s.k][1];s.base=s.raw;tone(700,.06,'square',.07)}
     if(!s.sub)return;s.sub.t+=dt;s.cur.step(s.sub,dt);s.raw=s.base+s.sub.pts*RAW;
-    while(s.m0<missed){s.m0++;if(s.pop.length<8){const left=[0,1,2,3,4,5,6,7].filter(i=>!s.pop.includes(i));s.pop.push(left.reduce((a,b)=>(results[b]||0)>(results[a]||0)?b:a));s.hurt=s.t;shake=9;if(!HEADLESS&&W>H){const p=CS();burst(W*p[0]+H*p[2]*.27,H*(p[1]-p[2]*.9),'#ef5b43',22);pops[pops.length-1].z=1.9}noise(.06,.3,900)}}
-    s.pts=Math.min(1000,Math.round(s.raw+(s.t>=SECS-.15?(8-s.pop.length)*KEEP:0))) },
+    while(s.m0<missed){s.m0++;if(s.pop.length<8){const left=[0,1,2,3,4,5,6,7].filter(i=>!s.pop.includes(i));s.pop.push(left.reduce((a,b)=>(results[b]||0)>(results[a]||0)?b:a));s.hurt=s.t;s.cost=worth(s.pop[s.pop.length-1]);shake=9;if(!HEADLESS&&W>H){const p=CS();burst(W*p[0]+H*p[2]*.27,H*(p[1]-p[2]*.9),'#ef5b43',22);pops[pops.length-1].z=1.9}noise(.06,.3,900)}}
+    s.pts=Math.min(1000,Math.round(s.raw+kept(s))) },
   draw(s){if(!s.sub)return;const n=s.cur.name,under=n==='FLICK'||n==='TRACK',meter=()=>{const q=Math.min(H*.075,W*.06),w=q*9.6,X=W/2-w/2,Y=H*.925,hurt=s.t-(s.hurt==null?-9:s.hurt);cx.fillStyle=INK;rr(X,Y-q*.72,w,q*1.44,q*.4);cx.fill();cx.strokeStyle='rgba(255,255,255,.85)';cx.lineWidth=3;rr(X,Y-q*.72,w,q*1.44,q*.4);cx.stroke();
       for(let i=0;i<8;i++){const x=X+q*(.75+i*.82);if(s.pop.includes(i)){cx.setLineDash([5,5]);cx.strokeStyle='#fff';cx.lineWidth=2.5;cx.beginPath();cx.ellipse(x,Y-q*.1,q*.3,q*.37,0,0,6.283);cx.stroke();cx.setLineDash([])}else{const nx=i===nextPop();spr(i%2?'yellow':'red',x,Y,q*(.55+1.45*(bsz(results[i]||0)-.13)),{r:nx?Math.sin(skyT*16)*.16:0});if(nx){cx.fillStyle=RED;cx.strokeStyle=INK;cx.lineWidth=3;cx.beginPath();cx.moveTo(x-q*.2,Y-q*1.12);cx.lineTo(x+q*.2,Y-q*1.12);cx.lineTo(x,Y-q*.8);cx.closePath();cx.stroke();cx.fill()}}}
-      txt('+'+(8-s.pop.length)*KEEP,X+w-q*1.35,Y+q*.04,q*.8,'center',hurt<.6?RED:SUN,0);if(hurt<.8){const p=CS();W>H?txt('-'+KEEP,W*p[0]+H*(p[2]*.27+.42),H*(p[1]-p[2]*.75)-hurt*H*.06,H*.12*ease(hurt/.12),'center',RED):txt('-'+KEEP,W/2,Y-q*2.6-hurt*H*.03,W*.15*ease(hurt/.12),'center',RED)}};
+      txt('+'+kept(s),X+w-q*1.35,Y+q*.04,q*.8,'center',hurt<.6?RED:SUN,0);if(hurt<.8){const p=CS();W>H?txt('-'+s.cost,W*p[0]+H*(p[2]*.27+.42),H*(p[1]-p[2]*.75)-hurt*H*.06,H*.12*ease(hurt/.12),'center',RED):txt('-'+s.cost,W/2,Y-q*2.6-hurt*H*.03,W*.15*ease(hurt/.12),'center',RED)}};
     if(under)meter();s.sub.small=1;s.cur.draw(s.sub);if(!under)meter();
     const a=1-s.sub.t*2.4;if(a>0){const e=n==='ECO';txt(n+'!',W*(e&&W>H?.82:.5),H*(e?W>H?.17:.32:.17),Math.min(W*.13,H*.15)*(e?.72:1)*(1+(1-a)*.2),'center',SUN)}} },
 ];
-const RAW=1.0,KEEP=25; // CLUTCH: points per action, and per balloon still tied on at the end
+const RAW=.52,KEEP=.08; // CLUTCH: points per action, and the share of its own round that a balloon still tied on pays at the end
+const worth=i=>Math.round((results[i]||0)*KEEP),kept=s=>[0,1,2,3,4,5,6,7].reduce((a,i)=>a+(s.pop.includes(i)?0:worth(i)),0);
 let lost=[];
 const TOTAL=ROUNDS.length;   // nine rounds
 const SECS=9;
