@@ -190,8 +190,12 @@ function drawSky(dt){skyT+=dt;climb+=(alt-climb)*Math.min(1,dt*2.2);pulse=Math.m
 /* ---------- the fox and its balloons: one balloon per finished round, as big as that round's score ---------- */
 const string=c=>c===cx&&climb>6.6?CREAM:INK; // ink disappears against space
 let mood='float',moodT=0;const feel=(m,t=.7)=>{mood=m;moodT=t};
+/* balloon height from its points: 400 is small, 850 is more than twice that */
+const bsz=v=>.13+.4*Math.pow(Math.min(1,Math.max(0,v)/900),1.9);
+/* the next balloon a miss would take */
+const nextPop=()=>{let k=-1;for(let i=0;i<8;i++)if(!S.pop.includes(i)&&(k<0||(results[i]||0)>(results[k]||0)))k=i;return k};
 function fox(c,x,y,h,pose,list,sway=1,grow=1,tag=0){const t=skyT,bob=Math.sin(t*2.1)*h*.035,n=list.length,hx=x+h*.27,hy=y-h*.22+bob;c.save();c.lineWidth=Math.max(2,h*.014);c.strokeStyle=string(c);
-  const P2=list.map((v,i)=>{const row=i<4?0:i<7?1:2,k=row===0?i-(Math.min(n,4)-1)/2:row===1?(i-4)-(Math.min(n-4,3)-1)/2:(i-7)-(Math.min(n-7,2)-1)/2;return [hx+k*h*.27+Math.sin(t*1.3+i)*h*.02*sway,hy-h*(.56+row*.29)+Math.sin(t*1.7+i*2)*h*.015,h*(.13+.33*Math.min(1,v/1000))*(i===n-1?grow:1),i]});
+  const P2=list.map((v,i)=>{const row=i<4?0:i<7?1:2,k=row===0?i-(Math.min(n,4)-1)/2:row===1?(i-4)-(Math.min(n-4,3)-1)/2:(i-7)-(Math.min(n-7,2)-1)/2;return [hx+k*h*.27+Math.sin(t*1.3+i)*h*.02*sway,hy-h*(.56+row*.29)+Math.sin(t*1.7+i*2)*h*.015,h*bsz(v)*(i===n-1?grow:1),i]});
   const gone=i=>tag&&lost.includes(i);for(const[a,b,s,i]of P2){if(gone(i))continue;c.beginPath();c.moveTo(hx,hy);c.quadraticCurveTo((hx+a)/2+h*.03,(hy+b)/2+h*.1,a,b+s*.45);c.stroke()}
   for(const[a,b,s,i]of P2.reverse()){if(gone(i)){c.setLineDash([8,7]);c.strokeStyle='#fff';c.lineWidth=3;c.beginPath();c.ellipse(a,b-s*.08,s*.34,s*.41,0,0,6.283);c.stroke();c.setLineDash([]);txt(String(list[i]),a,b-s*.08,Math.max(13,s*.25),'center','#9fb0cc');continue}spr(i%2?'yellow':'red',a,b,s,{c,r:Math.sin(t*1.3+i)*.07});if(tag)txt(String(list[i]),a,b-s*.08,Math.max(13,s*.25))}c.restore();const sq=pose==='cheer'?Math.abs(Math.sin(t*9))*.09:pose==='shock'?Math.sin(t*46)*.02:Math.sin(t*4.2)*.018;spr(pose,x,y+bob+h*.5,h,{c,ay:1,sx:1-sq*.7,sy:1+sq,r:Math.sin(t*2.1+1)*.035})}
 
@@ -311,7 +315,7 @@ const ROUNDS=[
     while(s.m0<missed){s.m0++;if(s.pop.length<8){const left=[0,1,2,3,4,5,6,7].filter(i=>!s.pop.includes(i));s.pop.push(left.reduce((a,b)=>(results[b]||0)>(results[a]||0)?b:a));s.hurt=s.t;shake=9;if(!HEADLESS&&W>H){const p=CS();burst(W*p[0]+H*p[2]*.27,H*(p[1]-p[2]*.9),'#ef5b43',22);pops[pops.length-1].z=1.9}noise(.06,.3,900)}}
     s.pts=Math.min(1000,Math.round(s.raw+(s.t>=SECS-.15?(8-s.pop.length)*KEEP:0))) },
   draw(s){if(!s.sub)return;const n=s.cur.name,under=n==='FLICK'||n==='TRACK',meter=()=>{const q=Math.min(H*.075,W*.06),w=q*9.6,X=W/2-w/2,Y=H*.925,hurt=s.t-(s.hurt==null?-9:s.hurt);cx.fillStyle=INK;rr(X,Y-q*.72,w,q*1.44,q*.4);cx.fill();cx.strokeStyle='rgba(255,255,255,.85)';cx.lineWidth=3;rr(X,Y-q*.72,w,q*1.44,q*.4);cx.stroke();
-      for(let i=0;i<8;i++){const x=X+q*(.75+i*.82);if(s.pop.includes(i)){cx.setLineDash([5,5]);cx.strokeStyle='#fff';cx.lineWidth=2.5;cx.beginPath();cx.ellipse(x,Y-q*.1,q*.3,q*.37,0,0,6.283);cx.stroke();cx.setLineDash([])}else spr(i%2?'yellow':'red',x,Y,q*1.12)}
+      for(let i=0;i<8;i++){const x=X+q*(.75+i*.82);if(s.pop.includes(i)){cx.setLineDash([5,5]);cx.strokeStyle='#fff';cx.lineWidth=2.5;cx.beginPath();cx.ellipse(x,Y-q*.1,q*.3,q*.37,0,0,6.283);cx.stroke();cx.setLineDash([])}else{const nx=i===nextPop();spr(i%2?'yellow':'red',x,Y,q*(.55+1.45*(bsz(results[i]||0)-.13)),{r:nx?Math.sin(skyT*16)*.16:0});if(nx){cx.fillStyle=RED;cx.strokeStyle=INK;cx.lineWidth=3;cx.beginPath();cx.moveTo(x-q*.2,Y-q*1.12);cx.lineTo(x+q*.2,Y-q*1.12);cx.lineTo(x,Y-q*.8);cx.closePath();cx.stroke();cx.fill()}}}
       txt('+'+(8-s.pop.length)*KEEP,X+w-q*1.35,Y+q*.04,q*.8,'center',hurt<.6?RED:SUN,0);if(hurt<.8){const p=CS();txt('-'+KEEP,W*p[0]+H*(p[2]*.27+.3),H*(p[1]-p[2]*.75)-hurt*H*.06,H*.12*ease(hurt/.12),'center',RED)}};
     if(under)meter();s.sub.small=1;s.cur.draw(s.sub);if(!under)meter();
     const a=1-s.sub.t*2.4;if(a>0){const e=n==='ECO';txt(n+'!',W*(e&&W>H?.82:.5),H*(e?W>H?.17:.32:.17),Math.min(W*.13,H*.15)*(e?.72:1)*(1+(1-a)*.2),'center',SUN)}} },
