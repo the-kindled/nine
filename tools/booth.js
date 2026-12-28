@@ -5,9 +5,10 @@
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
 const code = html.match(/<script>([\s\S]*?)<\/script>/)[1] + ';__nine.parts=parts;';
+const nop = () => {}; // one shared no-op: the canvas stub is called thousands of times per frame
 function deep() { const f = function () { return deep(); }; return new Proxy(f, { get: (t, k) => (k === 'currentTime' || k === 'sampleRate' ? 44100 : k in t ? t[k] : (t[k] = deep())), set: (t, k, v) => { t[k] = v; return true; } }); }
 const els = {}, store = {};
-const ctx = new Proxy({}, { get: (t, k) => (k in t ? t[k] : /Gradient$/.test(String(k)) ? (() => ({ addColorStop() {} })) : k === 'measureText' ? (s => ({ width: String(s).length * 8 })) : () => {}), set: (t, k, v) => { t[k] = v; return true; } });
+const ctx = new Proxy({}, { get: (t, k) => (k in t ? t[k] : /Gradient$/.test(String(k)) ? (() => ({ addColorStop: nop })) : k === 'measureText' ? (s => ({ width: String(s).length * 8 })) : nop), set: (t, k, v) => { t[k] = v; return true; } });
 const el = id => els[id] || (els[id] = { id, style: {}, innerHTML: '', textContent: '', value: '', getContext: () => ctx, getBoundingClientRect: () => ({ left: 0, top: 0, width: 800, height: 600 }), addEventListener() {}, appendChild() {}, focus() {} });
 const sb = { document: { getElementById: el, createElement: () => ({ style: {} }), addEventListener() {}, hidden: false }, addEventListener() {}, requestAnimationFrame() {}, performance: { now: () => 0 }, localStorage: { getItem: k => store[k] ?? null, setItem: (k, v) => { store[k] = v; } }, setTimeout() {}, AudioContext: function () { return deep(); }, Math, JSON, Date, console };
 sb.window = sb; vm.createContext(sb); vm.runInContext(code, sb);

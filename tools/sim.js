@@ -9,11 +9,12 @@ const code = html.match(/<script>([\s\S]*?)<\/script>/)[1];
 const W = 800, H = 600;
 
 // anything-goes object: every property is callable and returns another one (stands in for Web Audio)
+const nop = () => {}; // one shared no-op: the canvas stub is called thousands of times per frame
 function deep() { const f = function () { return deep(); }; return new Proxy(f, { get: (t, k) => (k === 'currentTime' || k === 'sampleRate' ? 44100 : k in t ? t[k] : (t[k] = deep())), set: (t, k, v) => { t[k] = v; return true; } }); }
 
 function makePage() {
   const els = {};
-  const ctxStub = new Proxy({}, { get: (t, k) => (k in t ? t[k] : /Gradient$/.test(String(k)) ? (() => ({ addColorStop() {} })) : k === 'measureText' ? (s => ({ width: String(s).length * 8 })) : () => {}), set: (t, k, v) => { t[k] = v; return true; } });
+  const ctxStub = new Proxy({}, { get: (t, k) => (k in t ? t[k] : /Gradient$/.test(String(k)) ? (() => ({ addColorStop: nop })) : k === 'measureText' ? (s => ({ width: String(s).length * 8 })) : nop), set: (t, k, v) => { t[k] = v; return true; } });
   const el = id => els[id] || (els[id] = { id, style: {}, innerHTML: '', textContent: '', className: '', value: '', children: [],
     getContext: () => ctxStub, getBoundingClientRect: () => ({ left: 0, top: 0, width: W, height: H }),
     addEventListener() {}, appendChild(c) { this.children.push(c); }, focus() {} });
