@@ -1,0 +1,24 @@
+{
+  "problems": [
+    {
+      "file": "file://$PROJECT_DIR$/index.html",
+      "line": 386,
+      "offset": 179,
+      "length": 1,
+      "module": "v05_before",
+      "problem_class": {
+        "name": "Bitwise operator usage",
+        "id": "JSBitwiseOperatorUsage",
+        "severity": "WARNING",
+        "attribute_key": "WARNING_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/index.html"
+      },
+      "highlighted_element": "\u0026",
+      "language": "JavaScript",
+      "description": "Bitwise operator used"
+    }
+  ]
+}

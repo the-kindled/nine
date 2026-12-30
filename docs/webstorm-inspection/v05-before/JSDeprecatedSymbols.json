@@ -1,0 +1,24 @@
+{
+  "problems": [
+    {
+      "file": "file://$PROJECT_DIR$/index.html",
+      "line": 374,
+      "offset": 35,
+      "length": 8,
+      "module": "v05_before",
+      "problem_class": {
+        "name": "Deprecated symbol used",
+        "id": "JSDeprecatedSymbols",
+        "severity": "WEAK WARNING",
+        "attribute_key": "DEPRECATED_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/index.html"
+      },
+      "highlighted_element": "unescape",
+      "language": "JavaScript",
+      "description": "Deprecated symbol used, consult docs for better alternative"
+    }
+  ]
+}

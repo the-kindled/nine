@@ -27,12 +27,17 @@ After the fixes, both simulators were run again and the balance numbers did not 
 
 The full table, with the raw before/after reports, is in [`docs/webstorm-inspection/`](docs/webstorm-inspection/).
 
+## The second time, a fix broke the game
+
+Version 0.5 redrew everything, so WebStorm read it again: 91 findings, 8 of them fixed. One more looked like an easy fix, an `if` with an empty branch. The agent turned the condition around, missed a trailing `else`, and the fox was drawn on top of the QR code on the title screen. Every test passed. A screenshot of the title showed it. We took the change back and made our QR check read the title screen too.
+
 ## What we learned
 
 - The split that worked: **the agent writes and measures, the IDE reviews.** The inspector has no stake in the code and no memory of why a line was written, which is exactly what a second reader should be.
 - The command-line inspector fits an agent workflow well. It produces a machine-readable report, so the agent can answer it line by line, and the answers can be checked into the repository next to the report.
 - "Kept, with a reason" turned out to be as useful as "fixed". Writing the reason down forced a real check each time.
 - A per-frame duplicate lookup is the kind of thing a simulator never catches (the game still plays the same) and a human skims past. The inspector does not skim.
+- An inspector finding is a question, not an order. After answering it, look at the screen again.
 
 ## What this is not
 

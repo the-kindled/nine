@@ -1,0 +1,24 @@
+{
+  "problems": [
+    {
+      "file": "file://$PROJECT_DIR$/index.html",
+      "line": 472,
+      "offset": 23,
+      "length": 3,
+      "module": "v05_before",
+      "problem_class": {
+        "name": "Unused local symbol",
+        "id": "JSUnusedLocalSymbols",
+        "severity": "WARNING",
+        "attribute_key": "NOT_USED_ELEMENT_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/index.html"
+      },
+      "highlighted_element": "was",
+      "language": "JavaScript",
+      "description": "Unused constant was"
+    }
+  ]
+}

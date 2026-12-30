@@ -1,0 +1,24 @@
+{
+  "problems": [
+    {
+      "file": "file://$PROJECT_DIR$/index.html",
+      "line": 458,
+      "offset": 140,
+      "length": 1,
+      "module": "v05_before",
+      "problem_class": {
+        "name": "Unnecessary semicolon",
+        "id": "JSUnnecessarySemicolon",
+        "severity": "WARNING",
+        "attribute_key": "WARNING_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/index.html"
+      },
+      "highlighted_element": ";",
+      "language": "ECMAScript 6",
+      "description": "Unnecessary semicolon"
+    }
+  ]
+}

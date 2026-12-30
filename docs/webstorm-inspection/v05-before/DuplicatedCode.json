@@ -1,0 +1,84 @@
+{
+  "problems": [
+    {
+      "file": "file://$PROJECT_DIR$/tools/booth.js",
+      "line": 8,
+      "offset": 0,
+      "length": 97,
+      "module": "v05_before",
+      "problem_class": {
+        "name": "Duplicated code fragment",
+        "id": "DuplicatedCode",
+        "severity": "WEAK WARNING",
+        "attribute_key": "INFO_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/tools/booth.js"
+      },
+      "highlighted_element": "const nop \u003d () \u003d\u003e {}; // one shared no-op: the canvas stub is called thousands of times per frame",
+      "language": "ECMAScript 6",
+      "description": "Duplicate code: lines 8-9"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/tools/booth.js",
+      "line": 11,
+      "offset": 0,
+      "length": 243,
+      "module": "v05_before",
+      "problem_class": {
+        "name": "Duplicated code fragment",
+        "id": "DuplicatedCode",
+        "severity": "WEAK WARNING",
+        "attribute_key": "INFO_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/tools/booth.js"
+      },
+      "highlighted_element": "const ctx \u003d new Proxy({}, { get: (t, k) \u003d\u003e (k in t ? t[k] : /Gradient$/.test(String(k)) ? (() \u003d\u003e ({ ...",
+      "language": "ECMAScript 6",
+      "description": "Duplicate code: lines 11-11"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/tools/sim.js",
+      "line": 12,
+      "offset": 0,
+      "length": 97,
+      "module": "v05_before",
+      "problem_class": {
+        "name": "Duplicated code fragment",
+        "id": "DuplicatedCode",
+        "severity": "WEAK WARNING",
+        "attribute_key": "INFO_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/tools/sim.js"
+      },
+      "highlighted_element": "const nop \u003d () \u003d\u003e {}; // one shared no-op: the canvas stub is called thousands of times per frame",
+      "language": "ECMAScript 6",
+      "description": "Duplicate code: lines 12-13"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/tools/sim.js",
+      "line": 17,
+      "offset": 2,
+      "length": 247,
+      "module": "v05_before",
+      "problem_class": {
+        "name": "Duplicated code fragment",
+        "id": "DuplicatedCode",
+        "severity": "WEAK WARNING",
+        "attribute_key": "INFO_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/tools/sim.js"
+      },
+      "highlighted_element": "const ctxStub \u003d new Proxy({}, { get: (t, k) \u003d\u003e (k in t ? t[k] : /Gradient$/.test(String(k)) ? (() \u003d\u003e...",
+      "language": "ECMAScript 6",
+      "description": "Duplicate code: lines 17-17"
+    }
+  ]
+}

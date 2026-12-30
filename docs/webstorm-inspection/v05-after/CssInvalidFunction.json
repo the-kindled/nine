@@ -1,0 +1,124 @@
+{
+  "problems": [
+    {
+      "file": "file://$PROJECT_DIR$/index.html",
+      "line": 353,
+      "offset": 60,
+      "length": 40,
+      "module": "v05_after",
+      "problem_class": {
+        "name": "Invalid function",
+        "id": "CssInvalidFunction",
+        "severity": "ERROR",
+        "attribute_key": "ERRORS_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/index.html"
+      },
+      "highlighted_element": "()",
+      "language": "CSS",
+      "description": "Mismatched parameters (\u0026lt;number\u0026gt; | \u0026lt;percentage\u0026gt;)"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/index.html",
+      "line": 353,
+      "offset": 60,
+      "length": 40,
+      "module": "v05_after",
+      "problem_class": {
+        "name": "Invalid function",
+        "id": "CssInvalidFunction",
+        "severity": "ERROR",
+        "attribute_key": "ERRORS_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/index.html"
+      },
+      "highlighted_element": "()",
+      "language": "CSS",
+      "description": "Mismatched parameters (\u0026lt;number\u0026gt; | \u0026lt;percentage\u0026gt;)"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/index.html",
+      "line": 353,
+      "offset": 60,
+      "length": 40,
+      "module": "v05_after",
+      "problem_class": {
+        "name": "Invalid function",
+        "id": "CssInvalidFunction",
+        "severity": "ERROR",
+        "attribute_key": "ERRORS_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/index.html"
+      },
+      "highlighted_element": "()",
+      "language": "CSS",
+      "description": "Mismatched parameters (\u0026lt;number\u0026gt; | \u0026lt;percentage\u0026gt;)"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/index.html",
+      "line": 353,
+      "offset": 60,
+      "length": 40,
+      "module": "v05_after",
+      "problem_class": {
+        "name": "Invalid function",
+        "id": "CssInvalidFunction",
+        "severity": "ERROR",
+        "attribute_key": "ERRORS_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/index.html"
+      },
+      "highlighted_element": "()",
+      "language": "CSS",
+      "description": "Mismatched parameters \u003cnumber\u003e(\u0026lt;number\u0026gt;)"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/index.html",
+      "line": 353,
+      "offset": 60,
+      "length": 40,
+      "module": "v05_after",
+      "problem_class": {
+        "name": "Invalid function",
+        "id": "CssInvalidFunction",
+        "severity": "ERROR",
+        "attribute_key": "ERRORS_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/index.html"
+      },
+      "highlighted_element": "()",
+      "language": "CSS",
+      "description": "Mismatched parameters \u003cnumber\u003e(\u0026lt;number\u0026gt;)"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/index.html",
+      "line": 353,
+      "offset": 60,
+      "length": 40,
+      "module": "v05_after",
+      "problem_class": {
+        "name": "Invalid function",
+        "id": "CssInvalidFunction",
+        "severity": "ERROR",
+        "attribute_key": "ERRORS_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/index.html"
+      },
+      "highlighted_element": "()",
+      "language": "CSS",
+      "description": "Mismatched parameters \u003cnumber\u003e(\u0026lt;number\u0026gt;)"
+    }
+  ]
+}

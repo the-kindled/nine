@@ -1,0 +1,84 @@
+{
+  "problems": [
+    {
+      "file": "file://$PROJECT_DIR$/index.html",
+      "line": 354,
+      "offset": 26,
+      "length": 8,
+      "module": "v05_before",
+      "problem_class": {
+        "name": "JQuery selector can be optimized",
+        "id": "JSJQueryEfficiency",
+        "severity": "WARNING",
+        "attribute_key": "WARNING_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/index.html"
+      },
+      "highlighted_element": "$(\u0027big\u0027)",
+      "language": "ECMAScript 6",
+      "description": "Duplicated jQuery selector"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/index.html",
+      "line": 354,
+      "offset": 50,
+      "length": 8,
+      "module": "v05_before",
+      "problem_class": {
+        "name": "JQuery selector can be optimized",
+        "id": "JSJQueryEfficiency",
+        "severity": "WARNING",
+        "attribute_key": "WARNING_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/index.html"
+      },
+      "highlighted_element": "$(\u0027big\u0027)",
+      "language": "ECMAScript 6",
+      "description": "Duplicated jQuery selector"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/index.html",
+      "line": 421,
+      "offset": 36,
+      "length": 9,
+      "module": "v05_before",
+      "problem_class": {
+        "name": "JQuery selector can be optimized",
+        "id": "JSJQueryEfficiency",
+        "severity": "WARNING",
+        "attribute_key": "WARNING_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/index.html"
+      },
+      "highlighted_element": "$(\u0027sSec\u0027)",
+      "language": "ECMAScript 6",
+      "description": "Duplicated jQuery selector"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/index.html",
+      "line": 421,
+      "offset": 63,
+      "length": 9,
+      "module": "v05_before",
+      "problem_class": {
+        "name": "JQuery selector can be optimized",
+        "id": "JSJQueryEfficiency",
+        "severity": "WARNING",
+        "attribute_key": "WARNING_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/index.html"
+      },
+      "highlighted_element": "$(\u0027sSec\u0027)",
+      "language": "ECMAScript 6",
+      "description": "Duplicated jQuery selector"
+    }
+  ]
+}

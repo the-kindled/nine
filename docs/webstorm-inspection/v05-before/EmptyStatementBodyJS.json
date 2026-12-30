@@ -1,0 +1,24 @@
+{
+  "problems": [
+    {
+      "file": "file://$PROJECT_DIR$/index.html",
+      "line": 460,
+      "offset": 141,
+      "length": 2,
+      "module": "v05_before",
+      "problem_class": {
+        "name": "Statement with empty body",
+        "id": "EmptyStatementBodyJS",
+        "severity": "WARNING",
+        "attribute_key": "WARNING_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/index.html"
+      },
+      "highlighted_element": "if",
+      "language": "JavaScript",
+      "description": "\u003ccode\u003eif\u003c/code\u003e statement has empty branch"
+    }
+  ]
+}
